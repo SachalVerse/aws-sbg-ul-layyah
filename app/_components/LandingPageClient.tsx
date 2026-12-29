@@ -116,9 +116,13 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
           alt="AWS Student Builder Community at University of Layyah"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        {/* Strong clean overlay on mobile so text is crisp; left-only fade on desktop */}
+        {/* Light translucent overlay on mobile so the campus photo clearly shows through */}
         <div
-          className="absolute inset-0 bg-white/88 sm:hidden"
+          className="absolute inset-0 sm:hidden"
+          style={{
+            background:
+              'linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.52) 50%, rgba(255,255,255,0.72) 100%)',
+          }}
           aria-hidden="true"
         />
         <div
