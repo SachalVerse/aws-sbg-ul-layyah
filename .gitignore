@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+out/
+dist/
+.vercel/
+*.log
+.DS_Store

@@ -1,0 +1,262 @@
+% ==============================================================================
+% AWS Student Builder Group -- University of Layyah
+% Step-by-Step Visual User & Admin Guide (Overleaf / pdflatex Ready)
+%
+% HOW TO MAKE PDF IN OVERLEAF:
+%   1. Create a blank project on https://www.overleaf.com
+%   2. Upload USER_GUIDE.tex and the folder "guide-screenshots/" (images 01-27)
+%   3. Click "Recompile"
+% ==============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage[
+  colorlinks=true,
+  linkcolor=RoyalPurple,
+  urlcolor=RoyalPurple,
+  pdftitle={AWS Student Builder Group Layyah - Step-by-Step Visual Guide}
+]{hyperref}
+
+% Image folder path (works in Overleaf or local docs/ folder)
+\graphicspath{{./guide-screenshots/}{./docs/guide-screenshots/}{./}}
+
+% Clean Brand Colors
+\definecolor{awsDark}{HTML}{13132B}
+\definecolor{awsPurple}{HTML}{7C3AED}
+\definecolor{awsOrange}{HTML}{FF9900}
+\definecolor{borderGray}{HTML}{CBD5E1}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\captionsetup{
+  font={small,bf},
+  labelfont={color=awsPurple},
+  skip=4pt
+}
+
+\titleformat{\section}
+  {\Large\bfseries\color{awsDark}}
+  {\thesection.}
+  {0.5em}
+  {}
+  [\vspace{2pt}{\color{awsPurple}\titlerule[1pt]}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{awsPurple}}
+  {}
+  {0em}
+  {}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textbf{AWS Student Builder Group --- University of Layyah}}
+\fancyhead[R]{\small Step-by-Step User \& Admin Visual Guide}
+\fancyfoot[L]{\small\url{https://awsbuilderlayyah-kappa.vercel.app}}
+\fancyfoot[R]{\small Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Helper for Landscape Web Screenshots
+\newcommand{\stepimg}[2]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{2pt}%
+    \setlength{\fboxrule}{0.6pt}%
+    \fcolorbox{borderGray}{white}{%
+      \includegraphics[width=0.95\textwidth,height=0.38\textheight,keepaspectratio]{#1}%
+    }%
+    \caption*{#2}
+  \end{figure}
+}
+
+% Helper for Vertical WhatsApp Chat Screenshots
+\newcommand{\stepimgtall}[2]{%
+  \begin{figure}[H]
+    \centering
+    \setlength{\fboxsep}{2pt}%
+    \setlength{\fboxrule}{0.6pt}%
+    \fcolorbox{borderGray}{white}{%
+      \includegraphics[width=0.52\textwidth,height=0.44\textheight,keepaspectratio]{#1}%
+    }%
+    \caption*{#2}
+  \end{figure}
+}
+
+\begin{document}
+
+% --- Simple Clean Title Header ---
+\begin{center}
+  {\LARGE\bfseries\color{awsDark} AWS Student Builder Group --- University of Layyah}\\[4pt]
+  {\large\bfseries\color{awsPurple} Step-by-Step Visual Guide (User Panel, WhatsApp \& Admin Panel)}\\[4pt]
+  {\small Website: \url{https://awsbuilderlayyah-kappa.vercel.app} \quad|\quad Admin Panel: \url{https://awsbuilderlayyah-kappa.vercel.app/admin}}
+\end{center}
+\vspace{4pt}
+\hrule
+\vspace{8pt}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+% PART 1: USER PANEL (STUDENT WEBSITE & REGISTRATION)
+% ==============================================================================
+\section{User Panel --- Student Registration Process}
+
+\subsection{Step 1: Open Public Homepage (\texttt{/})}
+Open \url{https://awsbuilderlayyah-kappa.vercel.app} and click the purple \textbf{Register Now} button. (If registration is closed by Admin, a ``Registration Closed'' popup message appears.)
+\stepimg{01-public-homepage.png}{Step 1 (User Panel): Homepage \& Register Now Button}
+
+\subsection{Step 2: Browse Events \& Seat Capacity (\texttt{/events})}
+Open \textbf{Events} from the top navbar to check active workshops, date, venue, seat limit, and click \textbf{Register Now}.
+\stepimg{02-events-catalog.png}{Step 2 (User Panel): Events \& Workshops Page}
+
+\newpage
+
+\subsection{Step 3: Fill Student Personal \& University Info (\texttt{/register})}
+Select the workshop and enter \textbf{Full Name}, \textbf{Email}, \textbf{WhatsApp Number}, \textbf{Gender}, and \textbf{University / Department}.
+\stepimg{03-register-step1-personal-info.png}{Step 3 (User Panel): Registration Form --- Student Information}
+
+\subsection{Step 4: Pay Fee \& Upload Payment Slip (\texttt{/register})}
+Copy the chapter \textbf{JazzCash / Easypaisa} account number, send the fee, upload the payment receipt image, and click \textbf{Complete Registration}.
+\stepimg{04-register-step2-payment-receipt.png}{Step 4 (User Panel): Registration Form --- JazzCash Fee \& Receipt Upload}
+
+\newpage
+
+\subsection{Step 5: Contact, Sponsor or Speaker Proposal (\texttt{/contact})}
+Use \texttt{/contact} for general student questions, chapter sponsorship offers, or guest speaker talk proposals.
+\stepimg{05-contact-speaker-sponsor-form.png}{Step 5 (User Panel): Contact, Sponsor \& Speaker Form}
+
+% ==============================================================================
+% PART 2: WHATSAPP FLOW (USER SIDE & ADMIN SIDE)
+% ==============================================================================
+\section{WhatsApp Flow --- User Confirmation, Admin Approval \& QR Pass}
+
+\subsection{Step 6 (User Side): WhatsApp Registration Received Message}
+Right after submitting the form, the student receives an instant WhatsApp message with their \textbf{Registration ID} and \textbf{Pending Admin Verification} status (students can also ask AI helpdesk questions here anytime).
+\stepimg{24-whatsapp-student-registration-received.png}{Step 6 (WhatsApp --- User Side): AI Helpdesk \& Registration Received Alert}
+
+\newpage
+
+\subsection{Step 7 (Admin Side): Payment Slip Received with Approve / Reject Buttons}
+At the same time, Admin receives the student's details and payment slip on WhatsApp with one-tap \textbf{Approve (OK)} and \textbf{Reject} buttons.
+\stepimgtall{25-whatsapp-admin-approve-reject-slip.png}{Step 7 (WhatsApp --- Admin Side): Payment Slip Card with Approve (OK) \& Reject Buttons}
+
+\newpage
+
+\subsection{Step 8 (Admin Side): Instant Verification Confirmation}
+When Admin taps \textbf{Approve (OK)} in WhatsApp, the bot verifies the student, generates their ticket token, and confirms \textbf{STUDENT VERIFIED \& QR PASS ISSUED}.
+\stepimg{26-whatsapp-admin-instant-approval-confirmation.png}{Step 8 (WhatsApp --- Admin Side): Student Verified \& QR Pass Issued Confirmation}
+
+\newpage
+
+\subsection{Step 9 (User Side): Approved Official Digital QR Pass Delivered}
+Within seconds, the student receives their scannable \textbf{Official Digital QR Pass} and ticket link directly on WhatsApp to show at the event entrance gate.
+\stepimgtall{27-whatsapp-student-approved-qr-pass.png}{Step 9 (WhatsApp --- User Side): Official Approved QR Pass Received by Student}
+
+\newpage
+
+% ==============================================================================
+% PART 3: ADMIN PANEL (LOGIN, EVENTS, SLIPS, DELETE USER & GATE SCANNER)
+% ==============================================================================
+\section{Admin Panel --- Complete Management Sequence}
+
+\subsection{Step 10: Admin Panel Sign-In (\texttt{/admin/login})}
+Open \url{https://awsbuilderlayyah-kappa.vercel.app/admin/login}, enter \textbf{Admin ID}, \textbf{Email}, and \textbf{Password}, and click \textbf{Sign In to Dashboard}.
+\stepimg{06-admin-login-form.png}{Step 10 (Admin Panel): Admin Login Screen}
+
+\subsection{Step 11: Admin Overview Dashboard (\texttt{/admin})}
+View live counts of Total Registrations, Pending Payment Slips, Active Workshops, and Unread Inquiries.
+\stepimg{07-admin-overview-dashboard.png}{Step 11 (Admin Panel): Overview \& Live Telemetry Dashboard}
+
+\newpage
+
+\subsection{Step 12: Open Admin Sidebar Menu}
+Click the top-left menu button to switch between \textbf{Operations}, \textbf{Website CMS}, and \textbf{Field \& Governance} modules.
+\stepimg{08-admin-sidebar-navigation.png}{Step 12 (Admin Panel): Sidebar Navigation Menu}
+
+\subsection{Step 13: Open/Close Registration Gate, JazzCash \& Admin WhatsApp Setup}
+In \textbf{Events \& Payment Setup}, toggle \textbf{Registration Open / Closed}, set the closed popup message, update \textbf{JazzCash Fee/Number}, and save your personal \textbf{Admin WhatsApp} number.
+\stepimg{11-admin-registration-gate-payment-setup.png}{Step 13 (Admin Panel): Registration Open/Closed Switch \& Payment Setup}
+
+\newpage
+
+\subsection{Step 14: Create, Edit, Close or Delete Workshops}
+Scroll down in \textbf{Events \& Payment Setup} to publish a new event or click \textbf{Manage \& Slips} on any existing workshop.
+\stepimg{12-admin-events-create-manage.png}{Step 14 (Admin Panel): Create \& Manage Workshops}
+
+\subsection{Step 15: View All Student Registrations \& Export CSV}
+Open \textbf{All Registrations \& Slips} to search students across all events, filter by status, or click \textbf{Download CSV}.
+\stepimg{09-admin-all-registrations.png}{Step 15 (Admin Panel): All Registrations \& Slips List}
+
+\newpage
+
+\subsection{Step 16: Check Payment Receipt Image (\texttt{View Slip})}
+Click \textbf{View Slip} on any row to inspect the uploaded JazzCash/Easypaisa receipt and click \textbf{Approve \& Issue QR Pass}, \textbf{Reject}, or \textbf{Delete User}.
+\stepimg{10-admin-receipt-inspect-and-delete.png}{Step 16 (Admin Panel): Payment Slip Preview Modal}
+
+\subsection{Step 17: Event Operations --- Single \& Bulk Approve, Reject or Delete}
+Inside \texttt{/admin/events/[eventId]}, approve or reject slips, dispatch QR passes, or delete unwanted/test registrations using the row \textbf{Delete} button or bulk \textbf{Delete Selected}.
+\stepimg{13-admin-event-operations-bulk-and-row-delete.png}{Step 17 (Admin Panel): Event Console --- Approve, Reject \& Delete Controls}
+
+\newpage
+
+\subsection{Step 18: Confirm Permanent User Deletion}
+Click \textbf{Permanently Delete} in the confirmation popup to remove the user's record and revoke old tickets so that email can register again cleanly.
+\stepimg{14-admin-delete-user-confirmation-modal.png}{Step 18 (Admin Panel): Delete User Confirmation Popup}
+
+\subsection{Step 19: WhatsApp AI Agent \& Logs Console}
+Open \textbf{WhatsApp AI Agent} to check Cloud API status, test AI replies, and review recent WhatsApp verification logs.
+\stepimg{15-admin-whatsapp-ai-agent-console.png}{Step 19 (Admin Panel): WhatsApp Cloud API \& Groq AI Console}
+
+\newpage
+
+\subsection{Step 20: Read Contact Inquiries \& Sponsorship Proposals}
+Open \textbf{Inquiries \& Proposals} to view and reply to messages submitted through \texttt{/contact}.
+\stepimg{16-admin-inquiries-proposals.png}{Step 20 (Admin Panel): Inquiries, Speaker \& Sponsor Inbox}
+
+\subsection{Step 21: Update Agenda, Sponsors \& Website Info Live}
+Open \textbf{Agenda, Sponsors \& Info} to edit the event schedule, sponsors, hero photo, and social links, then click \textbf{Publish Changes Live}.
+\stepimg{17-admin-website-cms-agenda-sponsors.png}{Step 21 (Admin Panel): Live Website CMS}
+
+\newpage
+
+\subsection{Step 22: Manage Speakers \& Core Guild Team}
+Open \textbf{Speakers \& Core Guild} to add, edit, or reorder chapter leads and guest speakers.
+\stepimg{18-admin-speakers-core-guild.png}{Step 22 (Admin Panel): Speakers \& Core Guild Roster}
+
+\subsection{Step 23: Generate \& Allocate AWS Exam Vouchers}
+Open \textbf{AWS Exam Vouchers} to create certification voucher codes and allocate them to top students.
+\stepimg{19-admin-aws-exam-vouchers.png}{Step 23 (Admin Panel): AWS Exam Vouchers}
+
+\newpage
+
+\subsection{Step 24: Manage Gate Scanner Volunteers}
+Open \textbf{Scanner Volunteers} to view gate team members who scan student QR passes on the Mobile Scanner App.
+\stepimg{21-admin-scanner-volunteers-roster.png}{Step 24 (Admin Panel): Scanner Volunteers List}
+
+\subsection{Step 25: Create Mobile Scanner Volunteer Login}
+Click \textbf{+ Add Scanner Volunteer} to create an \textbf{Email + Password} login for the Mobile QR Gate Scanner App.
+\stepimg{22-admin-scanner-volunteer-account-modal.png}{Step 25 (Admin Panel): Create Scanner Volunteer Account Modal}
+
+\newpage
+
+\subsection{Step 26: Live Gate QR Check-In \& Manual Check-In}
+On event day, open \textbf{Gate QR Check-In} to watch live attendance counts from the Mobile Scanner App or manually check in students by ID.
+\stepimg{20-admin-gate-qr-checkin.png}{Step 26 (Admin Panel): Live Gate QR Check-In Console}
+
+\subsection{Step 27: System Audit Logs}
+Open \textbf{System Audit Logs} to verify every admin action (\texttt{REGISTRATION\_DELETED}, approvals, event edits, and check-ins).
+\stepimg{23-admin-system-audit-logs.png}{Step 27 (Admin Panel): System Audit Logs}
+
+\end{document}
