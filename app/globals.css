@@ -1,20 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-cream: #0a0a0f;
-  --color-surface: #111118;
-  --color-surface-alt: #161622;
-  --color-black: #15151a;
-  --color-navy: #13132b;
-  --color-purple: #9b59f5;
-  --color-purple-dark: #7c3ee0;
+  --color-cream: #141418;
+  --color-surface: #1b1b22;
+  --color-surface-alt: #22222b;
+  --color-black: #111115;
+  --color-navy: #141418;
+  --color-purple: #ff9900;
+  --color-purple-dark: #e68200;
   --color-orange: #ff9900;
-  --color-blue: #4aa3ec;
-  --color-pink: #ec1f6a;
-  --color-green: #22c55e;
-  --color-text: #f0f0f5;
-  --color-text-secondary: #c4c4d8;
-  --color-text-muted: #9494b0;
+  --color-blue: #0088ff;
+  --color-pink: #f42a6e;
+  --color-green: #58d629;
+  --color-text: #f5f5f7;
+  --color-text-secondary: #d0d0db;
+  --color-text-muted: #9a9aab;
   --font-sans: var(--font-inter), 'Inter', 'Segoe UI', system-ui, sans-serif;
   --font-heading: var(--font-inter), 'Inter', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
@@ -25,9 +25,9 @@
 }
 
 :root {
-  --bg: #0a0a0f;
-  --bg-card: #111118;
-  --bg-elevated: #161622;
+  --bg: #141418;
+  --bg-card: #1b1b22;
+  --bg-elevated: #22222b;
   --grid-line: rgba(255, 255, 255, 0.042);
   --accent: #9b59f5;
   --accent-2: #7c3ee0;

@@ -10,53 +10,49 @@ const AWS_SMILE_ARROW_PATH =
   'M287.2,128.1c-4.2-5.4-27.8-2.6-38.5-1.3c-3.2,0.4-3.7-2.4-0.8-4.5c18.8-13.2,49.7-9.4,53.3-5c3.6,4.5-1,35.4-18.6,50.2c-2.7,2.3-5.3,1.1-4.1-1.9C282.5,155.7,291.4,133.4,287.2,128.1z';
 
 /**
- * Classic AWS rounded tile icon with ONLY the color scheme updated to match
- * the website's Dark Obsidian (#0D0D16) & Electric Purple (#9B59F5) theme.
+ * Official AWS Student Builder Group — University of Layyah 5x5 pixel-grid mark.
+ * Colors match the official chapter logo (Orange, Green, Blue, Purple, Pink/Magenta).
  */
 export function PurpleChipLogo({
   size = 40,
-  color = '#9B59F5',
 }: {
   size?: number;
   color?: string;
 }) {
+  const grid = [
+    ['#B4400B', '#58D629', '#0B3A53', '#5E2B97', '#9B1136'],
+    ['#FF6E00', '#2E4008', '#0088FF', '#8E3CF7', '#F42A6E'],
+    ['#B4400B', '#58D629', '#00A2FF', '#A855F7', '#FF3B7B'],
+    ['#FF7700', '#2E4008', '#0088FF', '#8E3CF7', '#F42A6E'],
+    ['#B4400B', '#58D629', '#0B3A53', '#6E32B5', '#9B1136'],
+  ];
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 128 128"
+      viewBox="0 0 100 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="logo-icon"
-      aria-hidden="true"
+      className="logo-icon rounded-md"
+      role="img"
+      aria-label="AWS Student Builder Group - University of Layyah"
     >
-      <rect width="128" height="128" rx="28" fill="#0D0D16" />
-      <rect
-        x="2"
-        y="2"
-        width="124"
-        height="124"
-        rx="26"
-        stroke={color}
-        strokeWidth="4"
-        strokeOpacity="0.68"
-      />
-      <g transform="translate(10, 26) scale(0.355)">
-        <path fill="#FFFFFF" d={AWS_LETTERS_PATH} />
-        <path fill={color} d={AWS_SMILE_ARC_PATH} />
-        <path fill={color} d={AWS_SMILE_ARROW_PATH} />
-      </g>
+      {grid.map((row, r) =>
+        row.map((fill, c) => (
+          <rect key={`${r}-${c}`} x={c * 20} y={r * 20} width="20" height="20" fill={fill} />
+        ))
+      )}
     </svg>
   );
 }
 
 /**
- * Classic crisp white "aws" wordmark with website-theme Electric Purple (#9B59F5) smile arrow.
+ * Classic crisp white "aws" wordmark with official AWS Orange (#FF9900) smile arrow.
  */
 export function AwsSmileLogo({
   className = 'sbg-hero-aws-logo',
   height = 52,
-  smileColor = '#9B59F5',
+  smileColor = '#FF9900',
 }: {
   className?: string;
   height?: number;
