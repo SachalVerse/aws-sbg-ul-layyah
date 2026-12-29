@@ -194,12 +194,36 @@ export default function Footer() {
 
           <div className="uol-footer-meta-actions">
             <a
-              href="https://aws.amazon.com/codeofconduct/"
+              href="https://www.linkedin.com/company/aws-student-builder-group-university-of-layyah/"
               target="_blank"
               rel="noopener noreferrer"
               className="uol-footer-meta-btn"
             >
-              AWS Code of Conduct ↗
+              LinkedIn ↗
+            </a>
+            <a
+              href="https://www.facebook.com/share/19KguyQ8At/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="uol-footer-meta-btn"
+            >
+              Facebook ↗
+            </a>
+            <a
+              href="https://www.instagram.com/aws_sbg_ul_?fqnt=MXNiMnpmcTQycDdwag=="
+              target="_blank"
+              rel="noopener noreferrer"
+              className="uol-footer-meta-btn"
+            >
+              Instagram ↗
+            </a>
+            <a
+              href="https://chat.whatsapp.com/Fxe2Se2ZaBU4luAAbrIM27"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="uol-footer-meta-btn"
+            >
+              WhatsApp ↗
             </a>
             <Link href="/admin" className="uol-footer-meta-btn is-accent">
               Admin Console →

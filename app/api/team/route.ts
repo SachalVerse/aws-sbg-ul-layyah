@@ -11,7 +11,7 @@ export async function GET() {
         name,
         role,
         COALESCE(category, dept, 'Cloud') AS category,
-        COALESCE(bg_color, '#9b59f5') AS bg_color,
+        COALESCE(bg_color, '#ff9900') AS bg_color,
         COALESCE(image_url, photo_url, '') AS image_url,
         COALESCE(linkedin, '') AS linkedin,
         COALESCE(github, '') AS github,

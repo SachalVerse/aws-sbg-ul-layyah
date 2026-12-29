@@ -442,7 +442,7 @@ export default function RegistrationModal({
                 height: '62px',
                 borderRadius: '18px',
                 margin: '0 auto 14px',
-                background: 'linear-gradient(145deg, rgba(155, 89, 245, 0.16), rgba(248, 113, 113, 0.14))',
+                background: 'linear-gradient(145deg, rgba(255, 153, 0, 0.16), rgba(248, 113, 113, 0.14))',
                 border: '1px solid rgba(248, 113, 113, 0.34)',
                 boxShadow: '0 12px 32px rgba(0, 0, 0, 0.4)',
                 display: 'flex',
@@ -501,7 +501,7 @@ export default function RegistrationModal({
                 fontWeight: 900,
                 lineHeight: 1.2,
                 marginBottom: '6px',
-                color: '#fff',
+                color: '#111115',
               }}
             >
               {regGate.closedButtonLabel || 'Registration is Currently Closed'}
@@ -581,7 +581,7 @@ export default function RegistrationModal({
           </div>
         ) : (
         <>
-          <h2 style={{ fontSize: '1.45rem', fontWeight: 800, lineHeight: 1.2, marginBottom: '6px', color: '#fff' }}>
+          <h2 style={{ fontSize: '1.45rem', fontWeight: 800, lineHeight: 1.2, marginBottom: '6px', color: '#111115' }}>
             Register for{' '}
             <span style={{ color: 'var(--accent)' }}>
               {selectedEvent?.title || 'Community Day'}
@@ -626,8 +626,8 @@ export default function RegistrationModal({
                     padding: '10px 14px',
                     marginBottom: '16px',
                     borderRadius: '10px',
-                    background: 'rgba(155, 89, 245, 0.08)',
-                    border: '1px solid rgba(155, 89, 245, 0.22)',
+                    background: 'rgba(255, 153, 0, 0.08)',
+                    border: '1px solid rgba(255, 153, 0, 0.22)',
                     fontSize: '0.8rem',
                   }}
                 >
@@ -821,19 +821,19 @@ export default function RegistrationModal({
                     <div className="sbg-pay-details">
                       <span className="sbg-pay-amount">{payDetails.label}</span>
                       <div>
-                        <strong style={{ color: '#fff', display: 'inline-block', minWidth: '82px' }}>Title:</strong>{' '}
+                        <strong style={{ color: '#111115', display: 'inline-block', minWidth: '82px' }}>Title:</strong>{' '}
                         {payDetails.title}
                       </div>
                       {payDetails.extra && (
                         <div>
-                          <strong style={{ color: '#fff', display: 'inline-block', minWidth: '82px' }}>Network:</strong>{' '}
+                          <strong style={{ color: '#111115', display: 'inline-block', minWidth: '82px' }}>Network:</strong>{' '}
                           {payDetails.extra}
                         </div>
                       )}
                       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
                         <span>
-                          <strong style={{ color: '#fff', display: 'inline-block', minWidth: '82px' }}>Account:</strong>{' '}
-                          <span style={{ color: '#fff', fontWeight: 700, letterSpacing: '0.03em' }}>
+                          <strong style={{ color: '#111115', display: 'inline-block', minWidth: '82px' }}>Account:</strong>{' '}
+                          <span style={{ color: '#111115', fontWeight: 700, letterSpacing: '0.03em' }}>
                             {payDetails.account}
                           </span>
                         </span>
@@ -849,9 +849,9 @@ export default function RegistrationModal({
                             fontWeight: 700,
                             padding: '2px 9px',
                             borderRadius: '100px',
-                            background: 'rgba(155, 89, 245, 0.2)',
-                            border: '1px solid rgba(155, 89, 245, 0.4)',
-                            color: '#e9d5ff',
+                            background: 'rgba(255, 153, 0, 0.2)',
+                            border: '1px solid rgba(255, 153, 0, 0.4)',
+                            color: '#111115',
                             cursor: 'pointer',
                           }}
                         >
@@ -913,7 +913,7 @@ export default function RegistrationModal({
                               style={{
                                 fontSize: '0.84rem',
                                 fontWeight: 600,
-                                color: '#fff',
+                                color: '#111115',
                                 whiteSpace: 'nowrap',
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis',
@@ -1020,7 +1020,7 @@ export default function RegistrationModal({
               height="54"
               viewBox="0 0 24 24"
               fill="none"
-              stroke="#9b59f5"
+              stroke="#ff9900"
               strokeWidth="2.3"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -1029,17 +1029,17 @@ export default function RegistrationModal({
               <polyline points="22 4 12 14.01 9 11.01" />
             </svg>
           </div>
-          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '8px', color: '#fff' }}>
+          <h2 style={{ fontSize: '1.5rem', fontWeight: 800, marginBottom: '8px', color: '#111115' }}>
             You&apos;re <span style={{ color: 'var(--accent)' }}>In!</span> 🎉
           </h2>
           <p style={{ fontSize: '0.9rem', color: 'var(--text-soft)', lineHeight: 1.65, marginBottom: '18px' }}>
-            Your registration for <strong style={{ color: '#fff' }}>{successData.eventTitle}</strong> has been received!
+            Your registration for <strong style={{ color: '#111115' }}>{successData.eventTitle}</strong> has been received!
           </p>
 
           <div
             style={{
-              background: 'rgba(155, 89, 245, 0.08)',
-              border: '1px solid rgba(155, 89, 245, 0.28)',
+              background: 'rgba(255, 153, 0, 0.08)',
+              border: '1px solid rgba(255, 153, 0, 0.28)',
               borderRadius: '12px',
               padding: '16px',
               marginBottom: '18px',
@@ -1067,7 +1067,7 @@ export default function RegistrationModal({
                   borderRadius: '8px',
                   background: 'rgba(255,255,255,0.08)',
                   border: '1px solid var(--border)',
-                  color: '#fff',
+                  color: '#111115',
                   cursor: 'pointer',
                 }}
               >
@@ -1076,8 +1076,8 @@ export default function RegistrationModal({
             </div>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-soft)', marginTop: '10px', lineHeight: 1.55 }}>
               ✅ Your payment receipt has been sent to our organizer WhatsApp verification bot. As soon as verified, your scannable{' '}
-              <strong style={{ color: '#fff' }}>Digital QR Admission Ticket</strong> will be delivered directly to your{' '}
-              <strong style={{ color: '#22c55e' }}>WhatsApp</strong> and <strong style={{ color: '#fff' }}>Email</strong>!
+              <strong style={{ color: '#111115' }}>Digital QR Admission Ticket</strong> will be delivered directly to your{' '}
+              <strong style={{ color: '#22c55e' }}>WhatsApp</strong> and <strong style={{ color: '#111115' }}>Email</strong>!
             </p>
           </div>
 

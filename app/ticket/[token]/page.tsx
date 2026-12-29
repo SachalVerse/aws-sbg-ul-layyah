@@ -80,16 +80,16 @@ export default function DigitalTicketPage() {
         <div
           style={{
             background: 'var(--bg-card)',
-            border: '1px solid rgba(155, 89, 245, 0.35)',
+            border: '1px solid rgba(255, 153, 0, 0.35)',
             borderRadius: '18px',
             overflow: 'hidden',
-            boxShadow: '0 24px 60px rgba(0,0,0,0.6), 0 0 36px rgba(155,89,245,0.12)',
+            boxShadow: '0 24px 60px rgba(0,0,0,0.6), 0 0 36px rgba(255, 153, 0,0.12)',
           }}
         >
           {/* Header */}
           <div
             style={{
-              background: 'linear-gradient(135deg, rgba(155,89,245,0.22) 0%, rgba(17,17,24,0.98) 100%)',
+              background: 'linear-gradient(135deg, rgba(255, 153, 0,0.22) 0%, rgba(17,17,24,0.98) 100%)',
               borderBottom: '1px solid var(--border)',
               padding: '24px 26px',
             }}
@@ -147,8 +147,8 @@ export default function DigitalTicketPage() {
                   padding: '14px',
                   background: '#ffffff',
                   borderRadius: '14px',
-                  border: '2px solid rgba(155, 89, 245, 0.5)',
-                  boxShadow: '0 0 28px rgba(155, 89, 245, 0.22)',
+                  border: '2px solid rgba(255, 153, 0, 0.5)',
+                  boxShadow: '0 0 28px rgba(255, 153, 0, 0.22)',
                 }}
               >
                 <img

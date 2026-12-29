@@ -125,7 +125,7 @@ export default function InteractiveTerminal() {
           type: 'output',
           text: (
             <div className="space-y-1 text-xs">
-              <div className="text-purple-400 font-bold">Student Passport Badges & Ranks:</div>
+              <div className="text-amber-400 font-bold">Student Passport Badges & Ranks:</div>
               <div>☁️ <span className="text-white font-bold">Cloud Novice:</span> Joined chapter and claimed digital passport</div>
               <div>🖥️ <span className="text-white font-bold">Compute Master:</span> Attended 2+ EC2/Lambda compute workshops</div>
               <div>🗄️ <span className="text-white font-bold">Storage Guru:</span> Built S3/DynamoDB storage workloads</div>

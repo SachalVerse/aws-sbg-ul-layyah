@@ -121,7 +121,7 @@ function computeInitials(name: string): string {
 export function MemberAvatar({
   name,
   imageUrl,
-  accent = '#9b59f5',
+  accent = '#ff9900',
   size = 76,
   rounded = '20px',
 }: {
@@ -144,8 +144,8 @@ export function MemberAvatar({
           overflow: 'hidden',
           flexShrink: 0,
           border: `2px solid ${accent}66`,
-          background: '#14141f',
-          boxShadow: `0 10px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255,255,255,0.05)`,
+          background: '#f8f9fb',
+          boxShadow: `0 6px 18px rgba(17, 17, 21, 0.1)`,
         }}
       >
         <img
@@ -170,9 +170,9 @@ export function MemberAvatar({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        border: `1.5px solid ${accent}55`,
-        background: `radial-gradient(circle at 30% 22%, ${accent}38 0%, rgba(20, 20, 32, 0.96) 68%)`,
-        boxShadow: `0 10px 26px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12)`,
+        border: `1.5px solid ${accent}66`,
+        background: `radial-gradient(circle at 30% 22%, rgba(255, 153, 0, 0.22) 0%, #fff7ed 72%)`,
+        boxShadow: `0 6px 16px rgba(17, 17, 21, 0.08)`,
       }}
     >
       {/* Subtle architectural grid lines */}
@@ -181,7 +181,7 @@ export function MemberAvatar({
           position: 'absolute',
           inset: 0,
           backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
+            'linear-gradient(rgba(17,17,21,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(17,17,21,0.04) 1px, transparent 1px)',
           backgroundSize: '14px 14px',
           pointerEvents: 'none',
         }}
@@ -193,8 +193,7 @@ export function MemberAvatar({
           fontSize: `${Math.round(size * 0.34)}px`,
           fontWeight: 800,
           letterSpacing: '-0.03em',
-          color: '#ffffff',
-          textShadow: `0 2px 14px ${accent}`,
+          color: '#111115',
         }}
       >
         {initials}
@@ -217,34 +216,34 @@ export function MemberAvatar({
 
 const BADGE_STYLE: Record<string, { bg: string; border: string; text: string }> = {
   Keynote: {
-    bg: 'rgba(255, 153, 0, 0.12)',
-    border: 'rgba(255, 153, 0, 0.32)',
-    text: '#ffb340',
+    bg: 'rgba(255, 153, 0, 0.15)',
+    border: 'rgba(217, 119, 6, 0.38)',
+    text: '#9a3412',
   },
   'Hands-On Lab': {
-    bg: 'rgba(155, 89, 245, 0.14)',
-    border: 'rgba(155, 89, 245, 0.36)',
-    text: '#d4b3ff',
+    bg: '#111115',
+    border: '#111115',
+    text: '#ffffff',
   },
   Workshop: {
-    bg: 'rgba(20, 184, 166, 0.13)',
-    border: 'rgba(20, 184, 166, 0.34)',
-    text: '#5eead4',
+    bg: 'rgba(245, 158, 11, 0.14)',
+    border: 'rgba(217, 119, 6, 0.35)',
+    text: '#92400e',
   },
   Panel: {
-    bg: 'rgba(56, 189, 248, 0.13)',
-    border: 'rgba(56, 189, 248, 0.34)',
-    text: '#7dd3fc',
+    bg: '#f1f5f9',
+    border: '#cbd5e1',
+    text: '#0f172a',
   },
   Networking: {
-    bg: 'rgba(255, 255, 255, 0.06)',
-    border: 'rgba(255, 255, 255, 0.15)',
-    text: '#d8d8e8',
+    bg: '#f8f9fb',
+    border: 'rgba(17, 17, 21, 0.16)',
+    text: '#111115',
   },
   Break: {
-    bg: 'rgba(255, 255, 255, 0.05)',
-    border: 'rgba(255, 255, 255, 0.12)',
-    text: '#b4b4cc',
+    bg: '#f8f9fb',
+    border: 'rgba(17, 17, 21, 0.12)',
+    text: '#3f3f46',
   },
 };
 
@@ -287,7 +286,7 @@ export function AgendaTimeline({ items }: { items: AgendaItem[] }) {
                   {item.track}
                 </span>
               </div>
-              <h4 style={{ fontSize: '1.02rem', fontWeight: 750, color: '#fff', margin: '0 0 4px', lineHeight: 1.35 }}>
+              <h4 style={{ fontSize: '1.02rem', fontWeight: 750, color: '#111115', margin: '0 0 4px', lineHeight: 1.35 }}>
                 {item.title}
               </h4>
               <div style={{ fontSize: '0.82rem', color: 'var(--text-soft)' }}>

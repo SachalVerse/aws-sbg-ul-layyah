@@ -178,7 +178,7 @@ export default function EventsPageClient({
                     </div>
 
                     <div style={{ padding: '20px 22px 14px' }}>
-                      <h2 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#fff', margin: '0 0 8px', lineHeight: 1.32 }}>
+                      <h2 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#111115', margin: '0 0 8px', lineHeight: 1.32 }}>
                         {ev.title}
                       </h2>
                       <p style={{ fontSize: '0.86rem', color: 'var(--text-soft)', lineHeight: 1.65, margin: '0 0 16px' }}>
@@ -191,7 +191,7 @@ export default function EventsPageClient({
                             <IconMapPin size={15} />
                           </span>
                           <span>
-                            <strong style={{ color: '#fff' }}>Venue:</strong> {ev.venue}
+                            <strong style={{ color: '#111115' }}>Venue:</strong> {ev.venue}
                           </span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -199,22 +199,22 @@ export default function EventsPageClient({
                             <IconClock size={15} />
                           </span>
                           <span>
-                            <strong style={{ color: '#fff' }}>Timing:</strong> {ev.startTime} – {ev.endTime}
+                            <strong style={{ color: '#111115' }}>Timing:</strong> {ev.startTime} – {ev.endTime}
                           </span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
-                          <span style={{ color: '#2dd4bf', marginTop: '2px', flexShrink: 0 }}>
+                          <span style={{ color: '#d97706', marginTop: '2px', flexShrink: 0 }}>
                             <IconTicket size={15} />
                           </span>
                           <span>
-                            <strong style={{ color: '#fff' }}>Check-In:</strong> {ev.instructions}
+                            <strong style={{ color: '#111115' }}>Check-In:</strong> {ev.instructions}
                           </span>
                         </div>
                       </div>
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.73rem', color: 'var(--text-muted)' }}>
                         <span>Campus Capacity</span>
-                        <span style={{ color: '#fff', fontWeight: 700 }}>{ev.maxAttendees} Seats</span>
+                        <span style={{ color: '#111115', fontWeight: 700 }}>{ev.maxAttendees} Seats</span>
                       </div>
                       <div className="uol-capacity-bar">
                         <div className="uol-capacity-fill" style={{ width: `${capPct}%` }} />
@@ -262,7 +262,7 @@ export default function EventsPageClient({
         {news.length > 0 && (
           <div style={{ marginBottom: '44px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
-              <h3 style={{ fontSize: '1.22rem', fontWeight: 800, color: '#fff', margin: 0 }}>
+              <h3 style={{ fontSize: '1.22rem', fontWeight: 800, color: '#111115', margin: 0 }}>
                 Chapter Announcements &amp; Updates
               </h3>
               <span className="uol-pill uol-pill-teal">Newsroom</span>
@@ -270,7 +270,7 @@ export default function EventsPageClient({
             <div className="uol-news-grid">
               {news.slice(0, 2).map((n) => (
                 <div key={n.id} className="uol-card">
-                  <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '0 0 6px' }}>
+                  <h4 style={{ fontSize: '1rem', fontWeight: 800, color: '#111115', margin: '0 0 6px' }}>
                     {n.title}
                   </h4>
                   <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', lineHeight: 1.65, margin: 0 }}>
@@ -284,7 +284,7 @@ export default function EventsPageClient({
 
         <div className="uol-cta-banner">
           <div>
-            <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#fff', margin: '0 0 4px' }}>
+            <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#111115', margin: '0 0 4px' }}>
               Want to Deliver a Technical Talk or Hands-On AWS Lab?
             </h3>
             <p style={{ fontSize: '0.86rem', color: 'var(--text-soft)', margin: 0 }}>

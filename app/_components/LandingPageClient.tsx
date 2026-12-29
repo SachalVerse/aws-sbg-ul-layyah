@@ -8,7 +8,7 @@ import {
   getUolObjectPosition,
   resolveUolImage,
 } from '@/src/lib/uol-media';
-import { AwsSmileLogo } from './BrandIcons';
+import { AwsSmileLogo, PurpleChipLogo } from './BrandIcons';
 import AudiencePathwaysTabs from './AudiencePathwaysTabs';
 import CloudJourneyCarousel from './CloudJourneyCarousel';
 import { useRegisterModal } from './RegisterModalContext';
@@ -107,109 +107,102 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
   return (
     <div style={{ position: 'relative', zIndex: 1 }}>
       {/* ====================================================
-          1. SIMPLE, BOLD AWS COMMUNITY HERO (SINGLE STATIC PHOTO — NO ROTATION)
+          1. FULL-BLEED BACKGROUND IMAGE HERO WITH CRISP PHOTO RIGHT
           ==================================================== */}
-      <section className="uol-hero-stage">
-        {/* Single Selected Static Campus Background Image */}
-        <div className="uol-hero-bg-media" aria-hidden="true">
-          <img
-            src={heroBackgroundUrl}
-            alt="AWS Student Builder Community at University of Layyah"
-            style={{
-              objectPosition: getUolObjectPosition(heroBackgroundUrl),
-            }}
-          />
-        </div>
-        <div className="uol-hero-bg-overlay" aria-hidden="true" />
+      <section className="relative min-h-[540px] flex items-center border-b border-black/10 overflow-hidden">
+        {/* Background Campus Image */}
+        <img
+          src={heroBackgroundUrl}
+          alt="AWS Student Builder Community at University of Layyah"
+          className="absolute inset-0 w-full h-full object-cover"
+          style={{ objectPosition: getUolObjectPosition(heroBackgroundUrl) }}
+        />
+        {/* Clean Left-Only White Fade so right-side photo stays vibrant & text is ultra-crisp */}
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.92) 45%, rgba(255,255,255,0.34) 76%, rgba(255,255,255,0.0) 100%)',
+          }}
+          aria-hidden="true"
+        />
 
-        <div className="uol-hero-stage-inner">
-          <div className="uol-hero-spotlight">
-            {/* Official Theme-Colored AWS Logo */}
-            <div>
-              <AwsSmileLogo height={38} />
-            </div>
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 py-14 lg:py-20">
+          <div className="max-w-xl space-y-5">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-black/10 text-[11px] font-extrabold uppercase tracking-wider text-[#111115] shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-[#FF9900]" />
+              Official Chapter · University of Layyah
+            </span>
 
-            <p className="uol-hero-overline">AWS Student Builder</p>
-
-            <h1 className="uol-hero-display">
-              Community
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06] text-[#111115]">
+              Empowering Students of
               <br />
-              <span>Layyah </span>
-              <span style={{ color: '#ff9900' }}>2026</span>
+              <span className="text-[#FF9900]">University of Layyah.</span>
             </h1>
 
-            <p className="uol-hero-location">University of Layyah · South Punjab</p>
-
-            <p className="uol-hero-summary">
-              {cms.contact.heroTagline ||
-                'Official student-led AWS & Generative AI hub — hands-on cloud labs, certifications, and global careers.'}
+            <p className="text-base sm:text-lg text-[#27272a] font-medium max-w-xl leading-relaxed">
+              Are you passionate about Cloud Computing, AI, or Software Development? Join the
+              growing student-led tech community at the University of Layyah to learn, build, and
+              explore opportunities beyond the classroom.
             </p>
 
-            {/* Clean 4-Column Inline AWS Community Pillars */}
-            <div className="uol-hero-pillars">
-              <div className="uol-hero-pillar">
-                <div className="uol-hero-pillar-top">
-                  {Math.max(teamMembers.length, 10)}+ Mentors
-                </div>
-                <div className="uol-hero-pillar-sub">Cloud &amp; AI Speakers</div>
-              </div>
-              <div className="uol-hero-pillar">
-                <div className="uol-hero-pillar-top">Hands-On Labs</div>
-                <div className="uol-hero-pillar-sub">AWS &amp; Bedrock AI</div>
-              </div>
-              <div className="uol-hero-pillar">
-                <div className="uol-hero-pillar-top">Certifications</div>
-                <div className="uol-hero-pillar-sub">Study &amp; Voucher Grants</div>
-              </div>
-              <div className="uol-hero-pillar">
-                <div className="uol-hero-pillar-top">Open Guild</div>
-                <div className="uol-hero-pillar-sub">Peer Networking</div>
-              </div>
-            </div>
-
-            {/* Clean Minimal Countdown */}
-            <p className="uol-hero-status-label">
-              {isFeaturedRegOpen ? 'Next Community Day In' : 'Registration Closed'}
-            </p>
-
-            <div className="uol-hero-timer-row">
-              {timerUnits.map((u, idx) => (
-                <React.Fragment key={u.lbl}>
-                  <div className="uol-hero-timer-box">
-                    <span className="uol-hero-timer-num">{u.num}</span>
-                    <span className="uol-hero-timer-lbl">{u.lbl}</span>
-                  </div>
-                  {idx < timerUnits.length - 1 && (
-                    <span className="uol-hero-timer-sep" aria-hidden="true">
-                      :
-                    </span>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-
-            {/* Clean Action Row */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+            {/* High-Contrast Action Row */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <button
                 type="button"
-                className="sbg-btn-register"
-                style={{ padding: '12px 26px', fontSize: '0.92rem' }}
                 onClick={() => openModal(featuredEvent.id)}
+                className="px-6 py-3.5 rounded-xl bg-[#111115] hover:bg-[#27272a] text-white font-bold text-sm transition-all cursor-pointer shadow-sm"
               >
-                {primaryHeroCtaLabel}
+                {primaryHeroCtaLabel} →
               </button>
               <Link
-                href="/about"
-                className="sbg-btn-outline"
-                style={{
-                  padding: '11px 22px',
-                  fontSize: '0.88rem',
-                  background: 'rgba(14, 14, 24, 0.65)',
-                  backdropFilter: 'blur(8px)',
-                }}
+                href="/events"
+                className="px-6 py-3.5 rounded-xl bg-[#FF9900] hover:bg-[#e68200] text-[#111115] font-extrabold text-sm transition-all no-underline shadow-sm"
               >
-                About Community →
+                Explore Events
               </Link>
+              <Link
+                href="/about"
+                className="px-5 py-3.5 rounded-xl bg-white/90 hover:bg-white text-[#111115] font-semibold text-sm border border-black/15 transition-all no-underline"
+              >
+                About Us
+              </Link>
+            </div>
+
+            {/* Compact Countdown + Stats Bar */}
+            <div className="pt-4 border-t border-black/10 flex flex-wrap items-center gap-6">
+              <div>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#3f3f46] mb-1.5">
+                  {isFeaturedRegOpen ? 'Next Community Day In' : 'Registration Closed'}
+                </p>
+                <div className="flex items-center gap-2">
+                  {timerUnits.map((u) => (
+                    <div
+                      key={u.lbl}
+                      className="px-3 py-1.5 rounded-lg bg-white/90 backdrop-blur-sm border border-black/10 text-center min-w-[54px] shadow-xs"
+                    >
+                      <div className="text-base font-black text-[#111115] leading-none">
+                        {u.num}
+                      </div>
+                      <div className="text-[9px] font-bold text-[#6b7280] mt-1">{u.lbl}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex items-center gap-5 text-left">
+                <div>
+                  <div className="text-lg font-black text-[#111115]">
+                    {Math.max(teamMembers.length, 10)}+
+                  </div>
+                  <div className="text-[11px] font-semibold text-[#4b5563]">Mentors</div>
+                </div>
+                <div className="h-7 w-px bg-black/15" />
+                <div>
+                  <div className="text-lg font-black text-[#111115]">Hands-On</div>
+                  <div className="text-[11px] font-semibold text-[#4b5563]">AWS &amp; AI Labs</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -253,7 +246,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
               <IconTicket size={20} />
             </div>
             <div>
-              <div className="uol-telemetry-val" style={{ color: '#2dd4bf' }}>
+              <div className="uol-telemetry-val" style={{ color: '#d97706' }}>
                 {Math.max(voucherStats.total, 10)}+
               </div>
               <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600, marginTop: '2px' }}>
@@ -267,7 +260,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
               <IconCampus size={20} />
             </div>
             <div>
-              <div className="uol-telemetry-val" style={{ color: '#fff' }}>
+              <div className="uol-telemetry-val" style={{ color: '#111115' }}>
                 {totalRegistrations > 0 ? `${totalRegistrations}+` : '40+'}
               </div>
               <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', fontWeight: 600, marginTop: '2px' }}>
@@ -308,8 +301,8 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
         </div>
 
         <div className="uol-bento-grid">
-          {/* Primary 7-col 4:3 Flagship Campus Cohort Photo (1280x960) */}
-          <article className="uol-bento-card bento-col-7">
+          {/* Primary 6-col 4:3 Flagship Campus Cohort Photo */}
+          <article className="uol-bento-card bento-col-6">
             <div className="uol-bento-media ratio-4-3">
               <span className="uol-pill uol-pill-glass uol-bento-tag">
                 {UOL_PHOTOS.cohortBanner.tag}
@@ -322,7 +315,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
               />
             </div>
             <div className="uol-bento-meta">
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff', margin: '0 0 4px' }}>
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#111115', margin: '0 0 4px' }}>
                 {UOL_PHOTOS.cohortBanner.title}
               </h3>
               <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.55 }}>
@@ -331,9 +324,9 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
             </div>
           </article>
 
-          {/* Tall 5-col 3:4 Portrait Smartboard Live Coding Photo (800x1067) */}
-          <article className="uol-bento-card bento-col-5">
-            <div className="uol-bento-media">
+          {/* Matched 6-col 4:3 Stage Panel Photo (Zero Blank Gap!) */}
+          <article className="uol-bento-card bento-col-6">
+            <div className="uol-bento-media ratio-4-3">
               <span className="uol-pill uol-pill-glass uol-bento-tag">
                 {UOL_PHOTOS.liveCodingSmartboard.tag}
               </span>
@@ -345,7 +338,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
               />
             </div>
             <div className="uol-bento-meta">
-              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#fff', margin: '0 0 4px' }}>
+              <h3 style={{ fontSize: '1.05rem', fontWeight: 800, color: '#111115', margin: '0 0 4px' }}>
                 {UOL_PHOTOS.liveCodingSmartboard.title}
               </h3>
               <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.55 }}>
@@ -371,7 +364,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
                 />
               </div>
               <div className="uol-bento-meta">
-                <h3 style={{ fontSize: '0.96rem', fontWeight: 800, color: '#fff', margin: '0 0 4px' }}>
+                <h3 style={{ fontSize: '0.96rem', fontWeight: 800, color: '#111115', margin: '0 0 4px' }}>
                   {photo.title}
                 </h3>
                 <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.55 }}>
@@ -407,7 +400,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
                 style={{
                   fontSize: 'clamp(1.35rem, 2.8vw, 1.85rem)',
                   fontWeight: 900,
-                  color: '#fff',
+                  color: '#111115',
                   lineHeight: 1.2,
                   margin: '0 0 8px',
                 }}
@@ -501,7 +494,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
                   </div>
 
                   <div style={{ padding: '20px 22px 14px' }}>
-                    <h3 style={{ fontSize: '1.14rem', fontWeight: 800, color: '#fff', margin: '0 0 8px', lineHeight: 1.32 }}>
+                    <h3 style={{ fontSize: '1.14rem', fontWeight: 800, color: '#111115', margin: '0 0 8px', lineHeight: 1.32 }}>
                       {ev.title}
                     </h3>
                     <p
@@ -536,7 +529,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
 
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.73rem', color: 'var(--text-muted)' }}>
                       <span>QR Seat Allocation</span>
-                      <span style={{ color: '#fff', fontWeight: 700 }}>{ev.maxAttendees} Campus Seats</span>
+                      <span style={{ color: '#111115', fontWeight: 700 }}>{ev.maxAttendees} Campus Seats</span>
                     </div>
                     <div className="uol-capacity-bar">
                       <div className="uol-capacity-fill" style={{ width: `${capPct}%` }} />
@@ -568,7 +561,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
         <div>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px', flexWrap: 'wrap', gap: '8px' }}>
             <div>
-              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fff', margin: '0 0 2px' }}>
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800, color: '#111115', margin: '0 0 2px' }}>
                 Structured Workshop Run-of-Show
               </h3>
               <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', margin: 0 }}>
@@ -612,7 +605,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
                     })}
                   </span>
                 </div>
-                <h3 style={{ fontSize: '1.06rem', fontWeight: 800, color: '#fff', marginBottom: '8px', lineHeight: 1.35 }}>
+                <h3 style={{ fontSize: '1.06rem', fontWeight: 800, color: '#111115', marginBottom: '8px', lineHeight: 1.35 }}>
                   {item.title}
                 </h3>
                 <p style={{ fontSize: '0.86rem', color: 'var(--text-soft)', lineHeight: 1.68, margin: 0 }}>
@@ -683,12 +676,12 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
                   <MemberAvatar
                     name={leader.name}
                     imageUrl={leader.imageUrl}
-                    accent={leader.bgColor || '#9b59f5'}
+                    accent={leader.bgColor || '#ff9900'}
                     size={64}
                     rounded="16px"
                   />
                   <div>
-                    <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#fff', margin: 0 }}>
+                    <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#111115', margin: 0 }}>
                       {leader.name}
                     </h3>
                     <div style={{ fontSize: '0.86rem', color: 'var(--accent)', fontWeight: 700 }}>
@@ -723,7 +716,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
                 <MemberAvatar
                   name={member.name}
                   imageUrl={member.imageUrl}
-                  accent={member.bgColor || '#9b59f5'}
+                  accent={member.bgColor || '#ff9900'}
                   size={58}
                   rounded="15px"
                 />
@@ -731,7 +724,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
                   <span className="uol-pill uol-pill-violet" style={{ marginBottom: '5px' }}>
                     {member.category}
                   </span>
-                  <h4 style={{ fontSize: '0.98rem', fontWeight: 800, color: '#fff', margin: 0 }}>
+                  <h4 style={{ fontSize: '0.98rem', fontWeight: 800, color: '#111115', margin: 0 }}>
                     {member.name}
                   </h4>
                   <p style={{ fontSize: '0.78rem', color: 'var(--aws-orange)', fontWeight: 600, margin: '2px 0 0' }}>
@@ -756,18 +749,18 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
             className="uol-guild-banner"
             style={{
               marginBottom: '48px',
-              borderColor: 'rgba(255, 153, 0, 0.34)',
+              borderColor: 'rgba(245, 158, 11, 0.35)',
               background:
-                'linear-gradient(135deg, rgba(255, 153, 0, 0.09) 0%, rgba(17, 17, 24, 0.97) 65%)',
+                'linear-gradient(135deg, rgba(255, 153, 0, 0.1) 0%, #ffffff 70%)',
             }}
           >
             <div
               style={{
                 borderRadius: '16px',
                 overflow: 'hidden',
-                border: '1px solid rgba(255, 153, 0, 0.35)',
+                border: '1px solid rgba(17, 17, 21, 0.12)',
                 aspectRatio: '4 / 3',
-                background: '#0d0d14',
+                background: '#f8f9fb',
               }}
             >
               <img
@@ -789,7 +782,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
                 <IconAward size={14} />
                 Academic Patronage &amp; Guest of Honour
               </span>
-              <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#fff', margin: '0 0 4px' }}>
+              <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#111115', margin: '0 0 4px' }}>
                 {cms.sponsors.chiefGuestName}
               </h3>
               <p style={{ fontSize: '0.88rem', color: 'var(--aws-orange)', fontWeight: 700, margin: '0 0 12px' }}>
@@ -815,8 +808,9 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
             margin: '0 auto 32px',
             padding: '28px',
             borderRadius: '20px',
-            background: 'linear-gradient(180deg, rgba(255, 153, 0, 0.08) 0%, rgba(17, 17, 24, 0.96) 100%)',
-            border: '1px solid rgba(255, 153, 0, 0.32)',
+            background: 'linear-gradient(180deg, rgba(255, 153, 0, 0.1) 0%, #ffffff 100%)',
+            border: '1px solid rgba(245, 158, 11, 0.35)',
+            boxShadow: '0 10px 28px rgba(17, 17, 21, 0.06)',
             textAlign: 'center',
           }}
         >
@@ -826,7 +820,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
           <span className="uol-pill uol-pill-amber" style={{ marginBottom: '8px' }}>
             {cms.sponsors.titleSponsorTier}
           </span>
-          <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#fff', margin: '6px 0 8px' }}>
+          <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#111115', margin: '6px 0 8px' }}>
             {cms.sponsors.titleSponsorName}
           </h3>
           <p style={{ fontSize: '0.86rem', color: 'var(--text-soft)', lineHeight: 1.65, margin: '0 0 16px' }}>
@@ -882,10 +876,212 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
           ))}
         </div>
 
+        {/* ====================================================
+            PREVIOUS / COMPLETED EVENTS SHOWCASE
+            ==================================================== */}
+        <div className="mb-14">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <span className="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#FF9900]/15 text-[#b45309] mb-2">
+                Past Highlights
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111115] tracking-tight">
+                Previous Successful Events
+              </h2>
+              <p className="text-sm text-[#4b5563] mt-1 max-w-2xl">
+                A look back at our hands-on workshops, Bedrock AI sessions, and campus community meetups at University of Layyah.
+              </p>
+            </div>
+            <Link
+              href="/events"
+              className="px-4 py-2 rounded-lg bg-[#f8f9fb] hover:bg-[#f1f3f6] text-[#111115] text-xs font-bold border border-black/10 no-underline transition-all"
+            >
+              View All Events →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {[
+              {
+                img: '/images/events/event-1.jpeg',
+                date: '18 Dec 2026 · Theatre Hall, UoL',
+                tag: 'TECH TALKS 2026',
+                title: 'Industry Connect: Tech Talks 2026',
+                summary:
+                  'Packed Theatre Hall session at University of Layyah connecting students directly with industry engineers and cloud leaders.',
+              },
+              {
+                img: '/images/uol/uol-6-1794155307940.jpg',
+                date: 'AI & GenAI Lab · UoL',
+                tag: 'AMAZON BEDROCK',
+                title: 'Building AI Applications with Amazon Bedrock',
+                summary:
+                  'Hands-on smartboard coding lab walking University of Layyah students through foundation models and prompt engineering in VS Code.',
+              },
+              {
+                img: '/images/events/event-8.jpeg',
+                date: 'AWS SBG Layyah',
+                tag: 'BUILDERS PANEL',
+                title: 'Connect · Build · Learn Mentorship Panel',
+                summary:
+                  'Interactive Q&A, speaker shields, and AWS Student Builder Group networking with faculty and student leads.',
+              },
+            ].map((past) => (
+              <div
+                key={past.title}
+                className="rounded-2xl overflow-hidden bg-white border border-black/10 shadow-sm hover:shadow-md transition-shadow flex flex-col"
+              >
+                <div className="aspect-[16/10] bg-[#f8f9fb] overflow-hidden">
+                  <img
+                    src={past.img}
+                    alt={past.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-5 flex-1 flex flex-col">
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="px-2.5 py-0.5 rounded-md bg-[#111115] text-white text-[10px] font-bold tracking-wider">
+                      {past.tag}
+                    </span>
+                    <span className="text-[11px] font-semibold text-[#6b7280]">{past.date}</span>
+                  </div>
+                  <h3 className="text-base font-extrabold text-[#111115] leading-snug mb-2">
+                    {past.title}
+                  </h3>
+                  <p className="text-xs text-[#4b5563] leading-relaxed m-0">{past.summary}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ====================================================
+            EVENT PHOTO MOMENTS & COMMUNITY CHANNELS
+            ==================================================== */}
+        <div className="mb-14">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-5">
+            <div>
+              <span className="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider bg-[#111115] text-white mb-2">
+                Campus Moments
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#111115] tracking-tight">
+                Captured at University of Layyah
+              </h2>
+              <p className="text-sm text-[#4b5563] mt-1">
+                Pick your best moments, share your journey on LinkedIn, and tag AWS Student Builder Group – University of Layyah.
+              </p>
+            </div>
+            <a
+              href="https://drive.google.com/drive/folders/1VlJPXAULbSDP7RZjckm6r994HVwfQtEv?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-4 py-2.5 rounded-xl bg-[#FF9900] hover:bg-[#e68200] text-[#111115] text-xs font-extrabold no-underline transition-all shadow-xs"
+            >
+              Open Full Photos &amp; Videos Drive ↗
+            </a>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 mb-10">
+            {[
+              { src: '/images/events/event-3.jpeg', alt: 'Industry Connect Tech Talks Keynote at University of Layyah' },
+              { src: '/images/uol/uol-5-1792938145243.jpg', alt: 'AWS Bedrock Workshop Session at UoL' },
+              { src: '/images/events/event-4.jpeg', alt: 'Speaker Session at University of Layyah Theatre Hall' },
+              { src: '/images/uol/uol-4-1792864209149.jpg', alt: 'AWS SBG Layyah Core Guild Flag' },
+              { src: '/images/events/event-5.jpeg', alt: 'AWS SBG Layyah Technical Talk' },
+              { src: '/images/events/event-2.jpeg', alt: 'Live Industry Mentorship at UoL' },
+            ].map((photo) => (
+              <div
+                key={photo.src}
+                className="aspect-[4/3] rounded-xl overflow-hidden border border-black/10 bg-[#f8f9fb] shadow-xs"
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  className="w-full h-full object-cover object-[center_10%] hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Connect With Us — Official Community & Social Links */}
+          <div className="rounded-2xl bg-[#f8f9fb] border border-black/10 p-6 sm:p-8">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+              <div>
+                <span className="inline-block px-2.5 py-0.5 rounded-md bg-[#FF9900]/15 text-[#b45309] text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
+                  Stay Connected
+                </span>
+                <h3 className="text-xl sm:text-2xl font-black text-[#111115] m-0">
+                  Connect with AWS SBG – University of Layyah
+                </h3>
+                <p className="text-xs sm:text-sm text-[#4b5563] mt-1 mb-0">
+                  Whether you&apos;re a beginner or already exploring technology, there&apos;s a place for you here.
+                </p>
+              </div>
+              <span className="text-xs font-bold text-[#111115] whitespace-nowrap">
+                Built by students, for students
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {[
+                {
+                  name: 'WhatsApp Community',
+                  sub: 'Join student discussions',
+                  href: 'https://chat.whatsapp.com/Fxe2Se2ZaBU4luAAbrIM27',
+                  badgeBg: 'bg-[#FF9900] text-[#111115]',
+                },
+                {
+                  name: 'WhatsApp Channel',
+                  sub: 'Instant event updates',
+                  href: 'https://whatsapp.com/channel/0029VbBt5RJC1FuCPzcr5X27',
+                  badgeBg: 'bg-[#111115] text-white',
+                },
+                {
+                  name: 'LinkedIn',
+                  sub: 'Tag & share your journey',
+                  href: 'https://www.linkedin.com/company/aws-student-builder-group-university-of-layyah/',
+                  badgeBg: 'bg-[#0088FF] text-white',
+                },
+                {
+                  name: 'Facebook',
+                  sub: 'Campus posts & recaps',
+                  href: 'https://www.facebook.com/share/19KguyQ8At/',
+                  badgeBg: 'bg-[#1877F2] text-white',
+                },
+                {
+                  name: 'Instagram',
+                  sub: '@aws_sbg_ul_',
+                  href: 'https://www.instagram.com/aws_sbg_ul_?fqnt=MXNiMnpmcTQycDdwag==',
+                  badgeBg: 'bg-[#F42A6E] text-white',
+                },
+              ].map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-4 rounded-xl bg-white border border-black/10 hover:border-[#FF9900] hover:shadow-sm transition-all no-underline flex flex-col justify-between gap-2"
+                >
+                  <div>
+                    <span
+                      className={`inline-block px-2 py-0.5 rounded text-[10px] font-extrabold uppercase tracking-wider mb-2 ${social.badgeBg}`}
+                    >
+                      Official
+                    </span>
+                    <div className="text-sm font-extrabold text-[#111115]">{social.name}</div>
+                    <div className="text-[11px] text-[#6b7280] mt-0.5">{social.sub}</div>
+                  </div>
+                  <div className="text-xs font-bold text-[#d97706]">Connect ↗</div>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+
         {/* Final Call to Action Banner */}
         <div className="uol-cta-banner">
           <div style={{ maxWidth: '620px' }}>
-            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#fff', margin: '0 0 6px' }}>
+            <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#111115', margin: '0 0 6px' }}>
               Ready to Build on AWS at University of Layyah?
             </h3>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-soft)', margin: 0, lineHeight: 1.65 }}>

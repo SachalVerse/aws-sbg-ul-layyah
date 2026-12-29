@@ -116,7 +116,7 @@ export default async function AboutPage() {
                 <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)' }}>Core Guild &amp; Speakers</div>
               </div>
               <div className="uol-card" style={{ padding: '16px', textAlign: 'center' }}>
-                <div style={{ fontSize: '1.45rem', fontWeight: 900, color: '#2dd4bf' }}>
+                <div style={{ fontSize: '1.45rem', fontWeight: 900, color: '#111115' }}>
                   {Math.max(voucherStats.total, 10)}+
                 </div>
                 <div style={{ fontSize: '0.73rem', color: 'var(--text-muted)' }}>Exam Voucher Grants</div>
@@ -124,10 +124,10 @@ export default async function AboutPage() {
             </div>
           </div>
 
-          {/* Matched Aspect Ratio Showcase: 4:3 Podium + 3:4 Live Smartboard */}
-          <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 0.85fr', gap: '14px', alignItems: 'stretch' }}>
+          {/* Matched Aspect Ratio Showcase: Two 4:3 Campus Cards */}
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', alignItems: 'stretch' }}>
             <div className="uol-bento-card">
-              <div className="uol-bento-media ratio-4-3" style={{ flex: 1 }}>
+              <div className="uol-bento-media ratio-4-3">
                 <img
                   src={labImg}
                   alt="University of Layyah HEC Smart Seminar Podium"
@@ -135,23 +135,23 @@ export default async function AboutPage() {
                 />
               </div>
               <div className="uol-bento-meta" style={{ padding: '12px 14px' }}>
-                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#fff' }}>
+                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#111115' }}>
                   UoL Podium &amp; Smart Hall
                 </div>
               </div>
             </div>
 
             <div className="uol-bento-card">
-              <div className="uol-bento-media ratio-3-4">
+              <div className="uol-bento-media ratio-4-3">
                 <img
                   src={smartboardImg}
-                  alt="Live Amazon Bedrock Coding on Smartboard"
+                  alt="Industry Connect Tech Talks Stage Panel"
                   style={{ objectPosition: getUolObjectPosition(smartboardImg) }}
                 />
               </div>
               <div className="uol-bento-meta" style={{ padding: '12px 14px' }}>
-                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#fff' }}>
-                  Live VS Code AI Lab
+                <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#111115' }}>
+                  Cloud &amp; Careers Stage Panel
                 </div>
               </div>
             </div>
@@ -164,18 +164,18 @@ export default async function AboutPage() {
             className="uol-guild-banner"
             style={{
               marginBottom: '52px',
-              borderColor: 'rgba(255, 153, 0, 0.34)',
+              borderColor: 'rgba(245, 158, 11, 0.35)',
               background:
-                'linear-gradient(135deg, rgba(255, 153, 0, 0.08) 0%, rgba(17, 17, 24, 0.97) 65%)',
+                'linear-gradient(135deg, rgba(255, 153, 0, 0.1) 0%, #ffffff 70%)',
             }}
           >
             <div
               style={{
                 borderRadius: '16px',
                 overflow: 'hidden',
-                border: '1px solid rgba(255, 153, 0, 0.32)',
+                border: '1px solid rgba(17, 17, 21, 0.12)',
                 aspectRatio: '4 / 3',
-                background: '#0d0d14',
+                background: '#f8f9fb',
               }}
             >
               <img
@@ -195,7 +195,7 @@ export default async function AboutPage() {
                 <IconAward size={14} />
                 Academic Leadership &amp; Patronage
               </span>
-              <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#fff', margin: '0 0 4px' }}>
+              <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#111115', margin: '0 0 4px' }}>
                 {cms.sponsors.chiefGuestName}
               </h3>
               <p style={{ fontSize: '0.88rem', color: 'var(--aws-orange)', fontWeight: 700, margin: '0 0 12px' }}>
@@ -221,7 +221,7 @@ export default async function AboutPage() {
           <div className="sbg-infra-grid">
             <div className="uol-card">
               <span className="uol-pill uol-pill-violet" style={{ marginBottom: '12px' }}>01 · Talent Pipeline</span>
-              <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#fff', marginBottom: '8px' }}>
+              <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#111115', marginBottom: '8px' }}>
                 Hire Job-Ready Local Engineers
               </h3>
               <p style={{ fontSize: '0.87rem', color: 'var(--text-soft)', lineHeight: 1.72, margin: 0 }}>
@@ -231,7 +231,7 @@ export default async function AboutPage() {
 
             <div className="uol-card">
               <span className="uol-pill uol-pill-amber" style={{ marginBottom: '12px' }}>02 · Cost-Smart Cloud</span>
-              <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#fff', marginBottom: '8px' }}>
+              <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#111115', marginBottom: '8px' }}>
                 Modernize Without Expensive Hardware
               </h3>
               <p style={{ fontSize: '0.87rem', color: 'var(--text-soft)', lineHeight: 1.72, margin: 0 }}>
@@ -241,7 +241,7 @@ export default async function AboutPage() {
 
             <div className="uol-card">
               <span className="uol-pill uol-pill-teal" style={{ marginBottom: '12px' }}>03 · Co-Build Projects</span>
-              <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#fff', marginBottom: '8px' }}>
+              <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#111115', marginBottom: '8px' }}>
                 Sponsor Real Final-Year Solutions
               </h3>
               <p style={{ fontSize: '0.87rem', color: 'var(--text-soft)', lineHeight: 1.72, margin: 0 }}>

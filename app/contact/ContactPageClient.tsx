@@ -127,7 +127,7 @@ export default function ContactPageClient({
               </div>
               <div style={{ minWidth: 0 }}>
                 <span className="uol-pill uol-pill-violet" style={{ marginBottom: '6px' }}>Official Email</span>
-                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '0 0 4px' }}>
+                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#111115', margin: '0 0 4px' }}>
                   Chapter Correspondence
                 </h3>
                 <a href={`mailto:${contact.email}`} style={{ color: 'var(--accent)', fontSize: '0.9rem', fontWeight: 700, textDecoration: 'none', overflowWrap: 'anywhere' }}>
@@ -142,14 +142,14 @@ export default function ContactPageClient({
               </div>
               <div style={{ minWidth: 0 }}>
                 <span className="uol-pill uol-pill-teal" style={{ marginBottom: '6px' }}>24/7 WhatsApp Helpdesk</span>
-                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '0 0 4px' }}>
+                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#111115', margin: '0 0 4px' }}>
                   WhatsApp QR &amp; Ticket Support
                 </h3>
                 <a
                   href={`https://wa.me/${waDigits}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: '#2dd4bf', fontSize: '0.9rem', fontWeight: 700, textDecoration: 'none' }}
+                  style={{ color: '#d97706', fontSize: '0.9rem', fontWeight: 700, textDecoration: 'none' }}
                 >
                   {contact.whatsapp} ↗
                 </a>
@@ -162,7 +162,7 @@ export default function ContactPageClient({
               </div>
               <div style={{ minWidth: 0 }}>
                 <span className="uol-pill uol-pill-amber" style={{ marginBottom: '6px' }}>Campus Location</span>
-                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#fff', margin: '0 0 4px' }}>
+                <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#111115', margin: '0 0 4px' }}>
                   {contact.venue}
                 </h3>
                 <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', margin: 0 }}>
@@ -194,7 +194,7 @@ export default function ContactPageClient({
               ))}
             </div>
 
-            <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#fff', margin: '0 0 6px' }}>
+            <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#111115', margin: '0 0 6px' }}>
               {mode === 'sponsor'
                 ? 'Sponsorship & Business Partnership Inquiry'
                 : mode === 'speaker'

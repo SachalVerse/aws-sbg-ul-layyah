@@ -44,15 +44,15 @@ export const UOL_PHOTOS = {
   },
   liveCodingSmartboard: {
     id: 'uol-live-coding',
-    url: '/images/uol/uol-6-1794155307940.jpg',
-    title: 'Live AI & Prompt Engineering Lab in VS Code',
+    url: '/images/events/event-7.jpeg',
+    title: 'Industry Connect: Tech Talks 2026 Panel',
     caption:
-      'Featured speaker Mr. Saif ur Rahman walking UoL builders through live Amazon Bedrock AI code on the smartboard.',
-    tag: 'Hands-On AI Lab',
-    width: 800,
-    height: 1067,
-    aspect: '3/4' as const,
-    objectPosition: 'center 48%',
+      'Live stage presentation breaking down Pakistan’s $1.06B IT exports, cloud engineering roles, and modern hiring standards.',
+    tag: 'Tech Talks 2026',
+    width: 1600,
+    height: 1200,
+    aspect: '4/3' as const,
+    objectPosition: 'center 45%',
   },
   coreGuildTeam: {
     id: 'uol-core-guild',

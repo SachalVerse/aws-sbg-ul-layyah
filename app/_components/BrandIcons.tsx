@@ -22,7 +22,7 @@ export function PurpleChipLogo({
   const grid = [
     ['#B4400B', '#58D629', '#0B3A53', '#5E2B97', '#9B1136'],
     ['#FF6E00', '#2E4008', '#0088FF', '#8E3CF7', '#F42A6E'],
-    ['#B4400B', '#58D629', '#00A2FF', '#A855F7', '#FF3B7B'],
+    ['#B4400B', '#58D629', '#00A2FF', '#ff9900', '#FF3B7B'],
     ['#FF7700', '#2E4008', '#0088FF', '#8E3CF7', '#F42A6E'],
     ['#B4400B', '#58D629', '#0B3A53', '#6E32B5', '#9B1136'],
   ];
@@ -53,10 +53,12 @@ export function AwsSmileLogo({
   className = 'sbg-hero-aws-logo',
   height = 52,
   smileColor = '#FF9900',
+  letterColor = '#111115',
 }: {
   className?: string;
   height?: number;
   smileColor?: string;
+  letterColor?: string;
 }) {
   return (
     <svg
@@ -67,7 +69,7 @@ export function AwsSmileLogo({
       role="img"
       aria-label="AWS"
     >
-      <path fill="#FFFFFF" d={AWS_LETTERS_PATH} />
+      <path fill={letterColor} d={AWS_LETTERS_PATH} />
       <path fill={smileColor} d={AWS_SMILE_ARC_PATH} />
       <path fill={smileColor} d={AWS_SMILE_ARROW_PATH} />
     </svg>

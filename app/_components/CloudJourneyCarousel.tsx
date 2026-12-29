@@ -20,7 +20,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     title: 'Campus Onboarding',
     description:
       'No prior cloud experience required. Join an introductory University of Layyah session, set up your AWS Builder ID, and understand how the cloud works in plain language.',
-    accent: '#9b59f5',
+    accent: '#ff9900',
     tags: ['AWS Builder ID', 'Zero Prerequisites', 'Urdu & English Guidance'],
     icon: <IconCampus size={22} />,
   },
@@ -50,7 +50,7 @@ const JOURNEY_STEPS: JourneyStep[] = [
     title: 'AWS Vouchers & Career Readiness',
     description:
       'Prepare with chapter study cohorts, claim official 50% AWS Certification exam voucher grants, showcase your cloud portfolio at Community Day, and connect with industry engineers.',
-    accent: '#c084fc',
+    accent: '#ffb84d',
     tags: ['50% Exam Vouchers', 'CLF-C02 & SAA-C03', 'Community Day Showcase'],
     icon: <IconAward size={22} />,
   },
@@ -311,7 +311,7 @@ export default function CloudJourneyCarousel() {
                         style={{
                           fontSize: 'clamp(1.3rem, 2.6vw, 1.65rem)',
                           fontWeight: 900,
-                          color: '#fff',
+                          color: '#111115',
                           margin: '2px 0 0',
                           lineHeight: 1.2,
                         }}
@@ -328,9 +328,9 @@ export default function CloudJourneyCarousel() {
                       fontWeight: 800,
                       padding: '5px 12px',
                       borderRadius: '999px',
-                      background: 'rgba(255,255,255,0.05)',
-                      border: '1px solid rgba(255,255,255,0.12)',
-                      color: '#fff',
+                      background: '#f8f9fb',
+                      border: '1px solid rgba(17, 17, 21, 0.14)',
+                      color: '#111115',
                     }}
                   >
                     {step.num} / 0{total}
@@ -357,7 +357,7 @@ export default function CloudJourneyCarousel() {
                     flexWrap: 'wrap',
                     gap: '12px',
                     paddingTop: '16px',
-                    borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+                    borderTop: '1px solid rgba(17, 17, 21, 0.1)',
                   }}
                 >
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -369,9 +369,9 @@ export default function CloudJourneyCarousel() {
                           fontWeight: 600,
                           padding: '5px 12px',
                           borderRadius: '999px',
-                          background: 'rgba(255,255,255,0.04)',
-                          border: '1px solid rgba(255,255,255,0.1)',
-                          color: 'var(--text-soft)',
+                          background: '#f8f9fb',
+                          border: '1px solid rgba(17, 17, 21, 0.14)',
+                          color: '#3f3f46',
                         }}
                       >
                         {tag}

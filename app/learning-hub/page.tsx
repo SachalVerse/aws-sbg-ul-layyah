@@ -28,7 +28,7 @@ export default async function LearningHubPage() {
       level: 'Track 01 · Beginner',
       title: 'AWS Certified Cloud Practitioner (CLF-C02)',
       badge: 'Foundation',
-      accent: '#9b59f5',
+      accent: '#ff9900',
       modules: [
         'AWS Global Infrastructure & Availability Zones',
         'IAM Zero-Trust Security & Access Policies',
@@ -54,7 +54,7 @@ export default async function LearningHubPage() {
       level: 'Track 03 · AI & Data',
       title: 'Generative AI on AWS & Amazon Bedrock',
       badge: 'GenAI',
-      accent: '#2dd4bf',
+      accent: '#d97706',
       modules: [
         'Foundation Models on Amazon Bedrock',
         'Retrieval-Augmented Generation (RAG) Pipelines',
@@ -67,7 +67,7 @@ export default async function LearningHubPage() {
       level: 'Track 04 · Operations',
       title: 'Cloud DevOps, Containers & CI/CD Pipelines',
       badge: 'DevOps',
-      accent: '#38bdf8',
+      accent: '#111115',
       modules: [
         'Docker Containers, Amazon ECR & ECS Fargate',
         'GitHub Actions Automated Cloud Deployments',
@@ -137,7 +137,7 @@ export default async function LearningHubPage() {
               <IconTicket size={14} />
               Live Chapter Grant Pool · University of Layyah
             </span>
-            <h2 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#fff', margin: '0 0 8px' }}>
+            <h2 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#111115', margin: '0 0 8px' }}>
               50% AWS Certification Exam Vouchers for Active Builders
             </h2>
             <p style={{ fontSize: '0.9rem', color: 'var(--text-soft)', lineHeight: 1.7, margin: 0, maxWidth: '680px' }}>
@@ -148,16 +148,17 @@ export default async function LearningHubPage() {
             style={{
               padding: '20px 26px',
               borderRadius: '16px',
-              background: 'rgba(10, 10, 15, 0.78)',
-              border: '1px solid rgba(45, 212, 191, 0.35)',
+              background: '#ffffff',
+              border: '1px solid rgba(245, 158, 11, 0.38)',
+              boxShadow: '0 6px 20px rgba(17, 17, 21, 0.06)',
               textAlign: 'center',
               minWidth: 'min(185px, 100%)',
             }}
           >
-            <div style={{ fontSize: '2.1rem', fontWeight: 900, color: '#2dd4bf', lineHeight: 1 }}>
+            <div style={{ fontSize: '2.1rem', fontWeight: 900, color: '#d97706', lineHeight: 1 }}>
               {voucherStats.available > 0 ? voucherStats.available : Math.max(voucherStats.total, 8)}
             </div>
-            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: '6px' }}>
+            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#3f3f46', textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: '6px' }}>
               Vouchers in Chapter Pool
             </div>
           </div>
@@ -174,7 +175,7 @@ export default async function LearningHubPage() {
                   </span>
                   <span className="uol-pill uol-pill-violet">{t.badge}</span>
                 </div>
-                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#fff', marginBottom: '12px', lineHeight: 1.3 }}>
+                <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#111115', marginBottom: '12px', lineHeight: 1.3 }}>
                   {t.title}
                 </h3>
                 <ul style={{ margin: '0 0 14px', paddingLeft: '18px', color: 'var(--text-soft)', fontSize: '0.85rem', lineHeight: 1.8 }}>
@@ -187,14 +188,14 @@ export default async function LearningHubPage() {
                 style={{
                   padding: '12px 14px',
                   borderRadius: '10px',
-                  background: 'rgba(255, 255, 255, 0.03)',
+                  background: '#f8f9fb',
                   border: '1px solid var(--border)',
                   fontSize: '0.8rem',
-                  color: 'var(--text-muted)',
+                  color: '#3f3f46',
                   lineHeight: 1.55,
                 }}
               >
-                <strong style={{ color: '#fff' }}>Outcome:</strong> {t.outcome}
+                <strong style={{ color: '#111115' }}>Outcome:</strong> {t.outcome}
               </div>
             </div>
           ))}
@@ -220,7 +221,7 @@ export default async function LearningHubPage() {
               />
             </div>
             <div className="uol-bento-meta">
-              <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#fff' }}>
+              <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#111115' }}>
                 Amazon Bedrock Live Coding · UoL
               </div>
               <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)', marginTop: '2px' }}>
@@ -231,7 +232,7 @@ export default async function LearningHubPage() {
 
           <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '14px' }}>
             <p className="sbg-section-label" style={{ marginBottom: 0 }}>Start Building Today</p>
-            <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 900, color: '#fff', margin: 0, lineHeight: 1.18 }}>
+            <h3 style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', fontWeight: 900, color: '#111115', margin: 0, lineHeight: 1.18 }}>
               Learn Online, Write Production Code Live at University of Layyah
             </h3>
             <p style={{ fontSize: '0.94rem', color: 'var(--text-soft)', lineHeight: 1.75, margin: 0 }}>

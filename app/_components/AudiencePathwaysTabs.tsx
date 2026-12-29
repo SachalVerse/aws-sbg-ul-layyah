@@ -43,7 +43,7 @@ const PERSONAS: PersonaData[] = [
     ctaMode: 'modal',
     secondaryLabel: 'Explore Learning Tracks →',
     secondaryHref: '/learning-hub',
-    accent: '#9b59f5',
+    accent: '#ff9900',
     photo: {
       url: UOL_PHOTOS.cohortBanner.url,
       caption: '40+ UoL Student Builders · Amazon Bedrock Workshop',
@@ -91,7 +91,7 @@ const PERSONAS: PersonaData[] = [
     ctaHref: '/contact?topic=speaker',
     secondaryLabel: 'Read UoL Infrastructure Guide →',
     secondaryHref: '/about',
-    accent: '#2dd4bf',
+    accent: '#d97706',
     photo: {
       url: UOL_PHOTOS.facultyPatronage.url,
       caption: 'Faculty of Computing & Engineering Patronage · UoL',
@@ -178,7 +178,7 @@ export default function AudiencePathwaysTabs({
               style={{
                 fontSize: 'clamp(1.35rem, 2.8vw, 1.8rem)',
                 fontWeight: 900,
-                color: '#fff',
+                color: '#111115',
                 lineHeight: 1.2,
                 margin: '0 0 12px',
               }}
@@ -215,7 +215,8 @@ export default function AudiencePathwaysTabs({
                     alignItems: 'flex-start',
                     gap: '10px',
                     fontSize: '0.88rem',
-                    color: '#e8e8f3',
+                    color: '#111115',
+                    fontWeight: 500,
                     lineHeight: 1.55,
                   }}
                 >
@@ -225,9 +226,9 @@ export default function AudiencePathwaysTabs({
                       width: '20px',
                       height: '20px',
                       borderRadius: '50%',
-                      background: 'rgba(34, 197, 94, 0.16)',
-                      border: '1px solid rgba(34, 197, 94, 0.45)',
-                      color: '#4ade80',
+                      background: 'rgba(22, 163, 74, 0.14)',
+                      border: '1px solid rgba(22, 163, 74, 0.4)',
+                      color: '#15803d',
                       display: 'inline-flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -270,8 +271,8 @@ export default function AudiencePathwaysTabs({
           style={{
             borderRadius: '16px',
             overflow: 'hidden',
-            border: '1px solid rgba(255,255,255,0.1)',
-            background: '#0d0d14',
+            border: '1px solid rgba(17, 17, 21, 0.12)',
+            background: '#f8f9fb',
           }}
         >
           <div style={{ aspectRatio: '4 / 3', width: '100%', overflow: 'hidden' }}>
@@ -291,10 +292,10 @@ export default function AudiencePathwaysTabs({
           <div
             style={{
               padding: '11px 15px',
-              background: 'rgba(13, 13, 21, 0.96)',
-              borderTop: '1px solid rgba(255,255,255,0.08)',
+              background: '#f8f9fb',
+              borderTop: '1px solid rgba(17, 17, 21, 0.08)',
               fontSize: '0.76rem',
-              color: 'var(--text-muted)',
+              color: '#3f3f46',
               fontWeight: 600,
             }}
           >

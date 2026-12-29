@@ -108,12 +108,12 @@ export default function TeamPageClient({
                 <MemberAvatar
                   name={leader.name}
                   imageUrl={leader.imageUrl}
-                  accent={leader.bgColor || '#9b59f5'}
+                  accent={leader.bgColor || '#ff9900'}
                   size={68}
                   rounded="18px"
                 />
                 <div>
-                  <h2 style={{ fontSize: '1.55rem', fontWeight: 900, color: '#fff', margin: 0 }}>
+                  <h2 style={{ fontSize: '1.55rem', fontWeight: 900, color: '#111115', margin: 0 }}>
                     {leader.name}
                   </h2>
                   <p style={{ fontSize: '0.9rem', color: 'var(--accent)', fontWeight: 700, margin: '2px 0 0' }}>
@@ -168,7 +168,7 @@ export default function TeamPageClient({
                   <MemberAvatar
                     name={m.name}
                     imageUrl={m.imageUrl}
-                    accent={m.bgColor || '#9b59f5'}
+                    accent={m.bgColor || '#ff9900'}
                     size={64}
                     rounded="16px"
                   />
@@ -179,7 +179,7 @@ export default function TeamPageClient({
                     >
                       {m.isLeader ? 'Chapter Lead' : m.category}
                     </span>
-                    <h3 style={{ fontSize: '1.04rem', fontWeight: 800, color: '#fff', margin: 0 }}>
+                    <h3 style={{ fontSize: '1.04rem', fontWeight: 800, color: '#111115', margin: 0 }}>
                       {m.name}
                     </h3>
                     <p style={{ fontSize: '0.79rem', color: 'var(--aws-orange)', fontWeight: 600, margin: '2px 0 0' }}>
@@ -212,7 +212,7 @@ export default function TeamPageClient({
 
         <div className="uol-cta-banner">
           <div>
-            <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#fff', margin: '0 0 4px' }}>
+            <h3 style={{ fontSize: '1.18rem', fontWeight: 800, color: '#111115', margin: '0 0 4px' }}>
               Interested in Speaking or Volunteering With the Core Guild?
             </h3>
             <p style={{ fontSize: '0.86rem', color: 'var(--text-soft)', margin: 0 }}>

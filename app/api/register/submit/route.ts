@@ -202,7 +202,7 @@ export async function POST(request: NextRequest) {
           htmlBody: `
             <p style="margin:0 0 12px;font-size:15px;color:#13132B"><strong>New Event Registration &amp; Payment Receipt</strong></p>
             <table role="presentation" width="100%" cellpadding="8" cellspacing="0" style="background:#f5f3ef;border:2px solid #13132B;margin:16px 0;font-size:13px">
-              <tr><td style="font-weight:bold;width:140px">Registration ID:</td><td style="font-family:monospace;font-weight:bold;color:#9b59f5">${regId}</td></tr>
+              <tr><td style="font-weight:bold;width:140px">Registration ID:</td><td style="font-family:monospace;font-weight:bold;color:#ff9900">${regId}</td></tr>
               <tr><td style="font-weight:bold">Event:</td><td><strong>${event.title}</strong></td></tr>
               <tr><td style="font-weight:bold">Full Name:</td><td>${cleanName}${cleanGender ? ` (${cleanGender})` : ''}</td></tr>
               <tr><td style="font-weight:bold">Email / Phone:</td><td>${cleanEmail} &bull; ${phone || 'N/A'}</td></tr>
@@ -214,14 +214,14 @@ export async function POST(request: NextRequest) {
             </table>
             ${
               finalSlipUrl
-                ? `<div style="margin:16px 0;text-align:center;background:#0a0a0f;padding:12px;border:2px solid #9b59f5;border-radius:8px">
+                ? `<div style="margin:16px 0;text-align:center;background:#0a0a0f;padding:12px;border:2px solid #ff9900;border-radius:8px">
                     <div style="color:#ff9900;font-size:11px;font-family:monospace;font-weight:bold;margin-bottom:8px">NEON OBJECT STORAGE (BUCKET: ${NEON_BUCKET_NAME})</div>
                     <img src="${finalSlipUrl}" alt="Payment Receipt" style="max-width:100%;max-height:420px;border:1px solid rgba(255,255,255,0.2);border-radius:6px" />
                   </div>`
                 : ''
             }
             <div style="text-align:center;margin:20px 0">
-              <a href="${adminPortalUrl}" style="background:#9b59f5;color:#ffffff;font-size:14px;font-weight:800;text-decoration:none;padding:12px 24px;border-radius:8px;display:inline-block">
+              <a href="${adminPortalUrl}" style="background:#ff9900;color:#ffffff;font-size:14px;font-weight:800;text-decoration:none;padding:12px 24px;border-radius:8px;display:inline-block">
                 OPEN ADMIN PORTAL TO VERIFY &amp; ISSUE QR PASS &rarr;
               </a>
             </div>

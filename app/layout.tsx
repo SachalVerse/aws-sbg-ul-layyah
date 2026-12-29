@@ -14,7 +14,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#0a0a0f',
+  themeColor: '#ffffff',
 };
 
 export const metadata: Metadata = {
@@ -79,7 +79,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
       </head>
-      <body className="min-h-full w-full max-w-full overflow-x-hidden flex flex-col bg-[#0a0a0f]">
+      <body className="min-h-full w-full max-w-full overflow-x-hidden flex flex-col bg-white text-[#111115]">
         <RegisterModalProvider>
           <Nav />
           <main className="flex-1 w-full min-w-0">{children}</main>
