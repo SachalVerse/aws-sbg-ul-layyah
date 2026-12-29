@@ -107,19 +107,22 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
   return (
     <div style={{ position: 'relative', zIndex: 1 }}>
       {/* ====================================================
-          1. FULL-BLEED BACKGROUND IMAGE HERO WITH CRISP PHOTO RIGHT
+          1. FULL-BLEED BACKGROUND IMAGE HERO (MOBILE & DESKTOP POLISHED)
           ==================================================== */}
-      <section className="relative min-h-[540px] flex items-center border-b border-black/10 overflow-hidden">
+      <section className="relative min-h-[480px] sm:min-h-[540px] flex items-center border-b border-black/10 overflow-hidden">
         {/* Background Campus Image */}
         <img
           src={heroBackgroundUrl}
           alt="AWS Student Builder Community at University of Layyah"
-          className="absolute inset-0 w-full h-full object-cover"
-          style={{ objectPosition: getUolObjectPosition(heroBackgroundUrl) }}
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        {/* Clean Left-Only White Fade so right-side photo stays vibrant & text is ultra-crisp */}
+        {/* Strong clean overlay on mobile so text is crisp; left-only fade on desktop */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 bg-white/88 sm:hidden"
+          aria-hidden="true"
+        />
+        <div
+          className="hidden sm:block absolute inset-0"
           style={{
             background:
               'linear-gradient(90deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.92) 45%, rgba(255,255,255,0.34) 76%, rgba(255,255,255,0.0) 100%)',
@@ -127,59 +130,59 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 py-14 lg:py-20">
-          <div className="max-w-xl space-y-5">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-black/10 text-[11px] font-extrabold uppercase tracking-wider text-[#111115] shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-[#FF9900]" />
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 py-10 sm:py-14 lg:py-20">
+          <div className="max-w-xl space-y-4 sm:space-y-5">
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-black/10 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#111115] shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-[#FF9900] shrink-0" />
               Official Chapter · University of Layyah
             </span>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.06] text-[#111115]">
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] text-[#111115]">
               Empowering Students of
               <br />
               <span className="text-[#FF9900]">University of Layyah.</span>
             </h1>
 
-            <p className="text-base sm:text-lg text-[#27272a] font-medium max-w-xl leading-relaxed">
+            <p className="text-sm sm:text-lg text-[#27272a] font-medium max-w-xl leading-relaxed">
               Are you passionate about Cloud Computing, AI, or Software Development? Join the
               growing student-led tech community at the University of Layyah to learn, build, and
               explore opportunities beyond the classroom.
             </p>
 
-            {/* High-Contrast Action Row */}
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            {/* High-Contrast Action Row (stacked full-width on mobile, inline on desktop) */}
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => openModal(featuredEvent.id)}
-                className="px-6 py-3.5 rounded-xl bg-[#111115] hover:bg-[#27272a] text-white font-bold text-sm transition-all cursor-pointer shadow-sm"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#111115] hover:bg-[#27272a] text-white font-bold text-sm transition-all cursor-pointer shadow-sm text-center"
               >
                 {primaryHeroCtaLabel} →
               </button>
               <Link
                 href="/events"
-                className="px-6 py-3.5 rounded-xl bg-[#FF9900] hover:bg-[#e68200] text-[#111115] font-extrabold text-sm transition-all no-underline shadow-sm"
+                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#FF9900] hover:bg-[#e68200] text-[#111115] font-extrabold text-sm transition-all no-underline shadow-sm text-center"
               >
                 Explore Events
               </Link>
               <Link
                 href="/about"
-                className="px-5 py-3.5 rounded-xl bg-white/90 hover:bg-white text-[#111115] font-semibold text-sm border border-black/15 transition-all no-underline"
+                className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white/95 hover:bg-white text-[#111115] font-semibold text-sm border border-black/15 transition-all no-underline text-center"
               >
                 About Us
               </Link>
             </div>
 
-            {/* Compact Countdown + Stats Bar */}
-            <div className="pt-4 border-t border-black/10 flex flex-wrap items-center gap-6">
-              <div>
+            {/* Clean Countdown + Stats Bar (4-col grid on mobile, inline on desktop) */}
+            <div className="pt-4 border-t border-black/10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+              <div className="w-full sm:w-auto">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#3f3f46] mb-1.5">
                   {isFeaturedRegOpen ? 'Next Community Day In' : 'Registration Closed'}
                 </p>
-                <div className="flex items-center gap-2">
+                <div className="grid grid-cols-4 sm:flex items-center gap-2">
                   {timerUnits.map((u) => (
                     <div
                       key={u.lbl}
-                      className="px-3 py-1.5 rounded-lg bg-white/90 backdrop-blur-sm border border-black/10 text-center min-w-[54px] shadow-xs"
+                      className="px-2 sm:px-3 py-2 rounded-lg bg-white/95 border border-black/10 text-center sm:min-w-[54px] shadow-xs"
                     >
                       <div className="text-base font-black text-[#111115] leading-none">
                         {u.num}
@@ -190,7 +193,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
                 </div>
               </div>
 
-              <div className="flex items-center gap-5 text-left">
+              <div className="flex items-center gap-5 text-left pt-1 sm:pt-0">
                 <div>
                   <div className="text-lg font-black text-[#111115]">
                     {Math.max(teamMembers.length, 10)}+
