@@ -6,6 +6,8 @@ frontend:
         - npm ci || npm install --legacy-peer-deps
     build:
       commands:
+        # Expose Amplify environment variables to the Next.js SSR runtime
+        - env | grep -E '^(DATABASE_URL|APP_AWS_REGION|APP_S3_BUCKET|SES_FROM_EMAIL|NEXT_PUBLIC_|GROQ_|WHATSAPP_)' >> .env.production || true
         - npm run build
   artifacts:
     baseDirectory: .next

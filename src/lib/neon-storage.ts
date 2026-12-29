@@ -1,56 +1,21 @@
 import sql from '@/src/lib/db';
 import {
-  S3Client,
   PutObjectCommand,
   GetObjectCommand,
   DeleteObjectCommand,
 } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
 import crypto from 'crypto';
+import { s3Client, AWS_S3_BUCKET } from '@/src/lib/aws-native';
 
-const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://awsbuilderlayyah-kappa.vercel.app')
+const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || 'https://main.d3jsqad8hwy3re.amplifyapp.com')
   .replace(/[\uFEFF\s]+/g, '')
   .replace(/\/+$/, '');
 
-export const NEON_BUCKET_NAME = (process.env.NEON_STORAGE_BUCKET || 'awscheck').replace(
-  /[\uFEFF\s]+/g,
-  ''
-);
-export const NEON_BUCKET_REGION = 'us-east-1';
-
-export const NEON_S3_ENDPOINT = (
-  process.env.AWS_ENDPOINT_URL_S3 ||
-  process.env.NEON_STORAGE_ENDPOINT ||
-  'https://br-soft-pond-at2cgx45.storage.c-9.us-east-1.aws.neon.tech'
-).replace(/[\uFEFF\s]+/g, '');
-
-const rawAccessKey = (
-  process.env.NEON_STORAGE_ACCESS_KEY_ID ||
-  process.env.AWS_ACCESS_KEY_ID ||
-  ''
-).replace(/[\uFEFF\s]+/g, '');
-const NEON_S3_ACCESS_KEY = rawAccessKey.startsWith('nak_')
-  ? rawAccessKey
-  : 'nak_live_214cf0e6f3214427860391d7f3e85e22';
-
-const rawSecretKey = (
-  process.env.NEON_STORAGE_SECRET_ACCESS_KEY ||
-  process.env.AWS_SECRET_ACCESS_KEY ||
-  ''
-).replace(/[\uFEFF\s]+/g, '');
-const NEON_S3_SECRET_KEY = rawSecretKey.startsWith('nsk_')
-  ? rawSecretKey
-  : 'nsk_live_8a941ff31d439d635f046bba73ae1bbcee32c585d91c784ffa873dd0be78b70d';
-
-export const neonS3Client = new S3Client({
-  region: NEON_BUCKET_REGION,
-  endpoint: NEON_S3_ENDPOINT,
-  forcePathStyle: true,
-  credentials: {
-    accessKeyId: NEON_S3_ACCESS_KEY,
-    secretAccessKey: NEON_S3_SECRET_KEY,
-  },
-});
+// Amazon S3 (ap-south-1) replaces the old Neon object storage.
+export const NEON_BUCKET_NAME = AWS_S3_BUCKET;
+export const NEON_BUCKET_REGION = process.env.APP_AWS_REGION || 'ap-south-1';
+export const neonS3Client = s3Client;
 
 export interface NeonStoredObject {
   id: string;
@@ -88,8 +53,8 @@ async function ensureStorageTable() {
   await sql`
     CREATE TABLE IF NOT EXISTS neon_object_storage (
       id TEXT PRIMARY KEY,
-      bucket TEXT DEFAULT 'awscheck',
-      region TEXT DEFAULT 'us-east-1',
+      bucket TEXT DEFAULT 'awslayah-storage-415754421980',
+      region TEXT DEFAULT 'ap-south-1',
       key TEXT NOT NULL,
       file_name TEXT NOT NULL,
       folder TEXT DEFAULT 'aws-sbg',

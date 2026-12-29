@@ -1,73 +1,82 @@
-import { neon, neonConfig } from '@neondatabase/serverless';
-import https from 'https';
+import { Pool } from 'pg';
 
-// Configure robust IPv4 fetch for serverless neon connection in environments with unreachable IPv6
-if (typeof window === 'undefined' && neonConfig) {
-  neonConfig.fetchFunction = (url: string | URL, options: any = {}) => {
-    return new Promise((resolve, reject) => {
-      const parsed = typeof url === 'string' ? new URL(url) : url;
-      const req = https.request(
-        {
-          protocol: parsed.protocol,
-          hostname: parsed.hostname,
-          port: parsed.port || 443,
-          path: parsed.pathname + parsed.search,
-          method: options.method || 'GET',
-          headers: options.headers || {},
-          family: 4,
-        },
-        (res) => {
-          const chunks: Buffer[] = [];
-          res.on('data', (c) => chunks.push(c));
-          res.on('end', () => {
-            const bodyText = Buffer.concat(chunks).toString('utf-8');
-            resolve({
-              ok: (res.statusCode ?? 500) >= 200 && (res.statusCode ?? 500) < 300,
-              status: res.statusCode,
-              statusText: res.statusMessage,
-              headers: new Headers(res.headers as any),
-              text: async () => bodyText,
-              json: async () => JSON.parse(bodyText),
-            } as any);
-          });
-        }
-      );
-      req.on('error', reject);
-      if (options.body) req.write(options.body);
-      req.end();
-    });
-  };
+// AWS RDS PostgreSQL (ap-south-1). Keeps the original `sql` tagged-template API.
+let _pool: Pool | null = null;
+
+function getPool(): Pool {
+  if (_pool) return _pool;
+  const dbUrl = process.env.DATABASE_URL;
+  if (!dbUrl) throw new Error('Database is not configured (DATABASE_URL missing).');
+  _pool = new Pool({
+    connectionString: dbUrl,
+    ssl: { rejectUnauthorized: false },
+    max: 5,
+    idleTimeoutMillis: 30000,
+    connectionTimeoutMillis: 10000,
+  });
+  return _pool;
 }
 
-let _sql: any = null;
+/** Lazy query object: awaitable, and composable as a fragment inside another sql`` template. */
+class SqlQuery implements PromiseLike<any[]> {
+  constructor(public strings: readonly string[], public values: any[]) {}
 
-function getSql() {
-  if (!_sql) {
-    const dbUrl = process.env.DATABASE_URL;
-    if (!dbUrl) {
-      return null;
-    }
-    _sql = neon(dbUrl);
+  build(offset = 0): { text: string; params: any[] } {
+    let text = '';
+    const params: any[] = [];
+    this.strings.forEach((s, i) => {
+      text += s;
+      if (i < this.values.length) {
+        const v = this.values[i];
+        if (v instanceof SqlQuery) {
+          const inner = v.build(offset + params.length);
+          text += inner.text;
+          params.push(...inner.params);
+        } else {
+          params.push(v);
+          text += `$${offset + params.length}`;
+        }
+      }
+    });
+    return { text, params };
   }
-  return _sql;
+
+  private run(): Promise<any[]> {
+    const { text, params } = this.build();
+    return getPool().query(text, params).then((r) => r.rows);
+  }
+
+  then<T1 = any[], T2 = never>(
+    onfulfilled?: ((value: any[]) => T1 | PromiseLike<T1>) | null,
+    onrejected?: ((reason: any) => T2 | PromiseLike<T2>) | null
+  ): Promise<T1 | T2> {
+    return this.run().then(onfulfilled, onrejected);
+  }
+
+  catch<T = never>(onrejected?: ((reason: any) => T | PromiseLike<T>) | null): Promise<any[] | T> {
+    return this.run().catch(onrejected);
+  }
+
+  finally(onfinally?: (() => void) | null): Promise<any[]> {
+    return this.run().finally(onfinally);
+  }
 }
 
 type SqlFn = {
-  (strings: TemplateStringsArray, ...values: any[]): Promise<any[]>;
+  (strings: TemplateStringsArray, ...values: any[]): any;
   (text: string, params?: any[]): Promise<any[]>;
+  query: (text: string, params?: any[]) => Promise<any[]>;
 };
 
-const sql: SqlFn = (async (textOrStrings: any, ...values: any[]) => {
-  const _neon = getSql();
-  if (!_neon) {
-    return [];
-  }
+const sql = ((textOrStrings: any, ...values: any[]) => {
   if (Array.isArray(textOrStrings) && (textOrStrings as any).raw) {
-    return _neon(textOrStrings as unknown as TemplateStringsArray, ...values);
+    return new SqlQuery(textOrStrings as readonly string[], values);
   }
-  const params = values.length > 0 ? values[0] : undefined;
-  return _neon.query(textOrStrings, params);
+  const params = (values.length > 0 ? values[0] : []) || [];
+  return getPool().query(textOrStrings as string, params).then((r) => r.rows);
 }) as SqlFn;
+
+sql.query = (text: string, params: any[] = []) => getPool().query(text, params).then((r) => r.rows);
 
 export default sql;
 
