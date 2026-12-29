@@ -7,7 +7,7 @@ dotenv.config({ path: path.resolve(__dirname, '../.env') });
 const configSchema = z.object({
   PORT: z.coerce.number().int().default(4050),
   HOST: z.string().default('127.0.0.1'),
-  PORTAL_BASE_URL: z.string().url().default('https://awsbuilderlayyah-kappa.vercel.app'),
+  PORTAL_BASE_URL: z.string().url().default('https://main.d3jsqad8hwy3re.amplifyapp.com'),
   WHATSAPP_GRAPH_VERSION: z.string().default('v21.0'),
   WHATSAPP_ACCESS_TOKEN: z
     .string()
