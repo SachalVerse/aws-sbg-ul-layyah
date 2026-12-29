@@ -45,7 +45,7 @@ function getSql() {
   if (!_sql) {
     const dbUrl = process.env.DATABASE_URL;
     if (!dbUrl) {
-      throw new Error('No database connection string was provided to `neon()`. Check DATABASE_URL in .env.local');
+      return null;
     }
     _sql = neon(dbUrl);
   }
@@ -57,8 +57,11 @@ type SqlFn = {
   (text: string, params?: any[]): Promise<any[]>;
 };
 
-const sql: SqlFn = ((textOrStrings: any, ...values: any[]) => {
+const sql: SqlFn = (async (textOrStrings: any, ...values: any[]) => {
   const _neon = getSql();
+  if (!_neon) {
+    return [];
+  }
   if (Array.isArray(textOrStrings) && (textOrStrings as any).raw) {
     return _neon(textOrStrings as unknown as TemplateStringsArray, ...values);
   }

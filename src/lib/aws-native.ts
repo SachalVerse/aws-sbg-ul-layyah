@@ -6,7 +6,8 @@ import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses';
 
 const region = process.env.AWS_REGION || process.env.APP_AWS_REGION || 'ap-south-1';
 
-export const AWS_S3_BUCKET = process.env.AWS_S3_BUCKET || 'awslayah-storage-415754421980';
+export const AWS_S3_BUCKET =
+  process.env.APP_S3_BUCKET || process.env.AWS_S3_BUCKET || 'awslayah-storage-415754421980';
 export const AWS_SES_FROM = process.env.SES_FROM_EMAIL || process.env.AWS_SES_FROM || '';
 
 export const s3Client = new S3Client({ region });
