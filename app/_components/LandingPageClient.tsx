@@ -130,8 +130,8 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
           aria-hidden="true"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 py-10 sm:py-14 lg:py-20">
-          <div className="max-w-xl space-y-4 sm:space-y-5">
+        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 py-12 sm:py-14 lg:py-20">
+          <div className="max-w-xl mx-auto sm:mx-0 text-center sm:text-left flex flex-col items-center sm:items-start space-y-4 sm:space-y-5">
             <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-black/10 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#111115] shadow-xs">
               <span className="w-2 h-2 rounded-full bg-[#FF9900] shrink-0" />
               Official Chapter · University of Layyah
@@ -143,39 +143,39 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
               <span className="text-[#FF9900]">University of Layyah.</span>
             </h1>
 
-            <p className="text-sm sm:text-lg text-[#27272a] font-medium max-w-xl leading-relaxed">
+            <p className="text-sm sm:text-lg text-[#27272a] font-medium max-w-md sm:max-w-xl leading-relaxed">
               Are you passionate about Cloud Computing, AI, or Software Development? Join the
               growing student-led tech community at the University of Layyah to learn, build, and
               explore opportunities beyond the classroom.
             </p>
 
-            {/* High-Contrast Action Row (stacked full-width on mobile, inline on desktop) */}
-            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 sm:gap-3 pt-1">
+            {/* High-Contrast Action Row (centered stacked on mobile, inline on desktop) */}
+            <div className="w-full flex flex-col sm:flex-row sm:flex-wrap items-center justify-center sm:justify-start gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => openModal(featuredEvent.id)}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#111115] hover:bg-[#27272a] text-white font-bold text-sm transition-all cursor-pointer shadow-sm text-center"
+                className="w-full max-w-xs sm:w-auto sm:max-w-none px-6 py-3.5 rounded-xl bg-[#111115] hover:bg-[#27272a] text-white font-bold text-sm transition-all cursor-pointer shadow-sm text-center"
               >
                 {primaryHeroCtaLabel} →
               </button>
               <Link
                 href="/events"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-[#FF9900] hover:bg-[#e68200] text-[#111115] font-extrabold text-sm transition-all no-underline shadow-sm text-center"
+                className="w-full max-w-xs sm:w-auto sm:max-w-none px-6 py-3.5 rounded-xl bg-[#FF9900] hover:bg-[#e68200] text-[#111115] font-extrabold text-sm transition-all no-underline shadow-sm text-center"
               >
                 Explore Events
               </Link>
               <Link
                 href="/about"
-                className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white/95 hover:bg-white text-[#111115] font-semibold text-sm border border-black/15 transition-all no-underline text-center"
+                className="w-full max-w-xs sm:w-auto sm:max-w-none px-5 py-3.5 rounded-xl bg-white/95 hover:bg-white text-[#111115] font-semibold text-sm border border-black/15 transition-all no-underline text-center"
               >
                 About Us
               </Link>
             </div>
 
-            {/* Clean Countdown + Stats Bar (4-col grid on mobile, inline on desktop) */}
-            <div className="pt-4 border-t border-black/10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-              <div className="w-full sm:w-auto">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#3f3f46] mb-1.5">
+            {/* Clean Countdown + Stats Bar (centered on mobile, inline on desktop) */}
+            <div className="w-full pt-4 border-t border-black/10 flex flex-col sm:flex-row items-center sm:items-center gap-4 sm:gap-6">
+              <div className="w-full max-w-xs sm:w-auto sm:max-w-none">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#3f3f46] mb-1.5 text-center sm:text-left">
                   {isFeaturedRegOpen ? 'Next Community Day In' : 'Registration Closed'}
                 </p>
                 <div className="grid grid-cols-4 sm:flex items-center gap-2">
@@ -193,7 +193,7 @@ export default function LandingPageClient({ bundle }: { bundle: PublicSiteBundle
                 </div>
               </div>
 
-              <div className="flex items-center gap-5 text-left pt-1 sm:pt-0">
+              <div className="flex items-center justify-center sm:justify-start gap-5 text-center sm:text-left pt-1 sm:pt-0">
                 <div>
                   <div className="text-lg font-black text-[#111115]">
                     {Math.max(teamMembers.length, 10)}+
